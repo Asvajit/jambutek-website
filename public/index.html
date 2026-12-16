@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jambutek Recordings</title>
+<meta name="claude:search" content="Website for Jambutek Recordings, Sri Lanka's longest running electronic music label. Full-screen lime and charcoal sections with animated hand-drawn characters, a vertical cover-flow back catalogue, the artist roster, partners and a playable slot machine. A bold illustrated record label site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Merchant Copy';src:url(fonts/MerchantCopy.ttf) format('truetype');font-display:swap}
+@font-face{font-family:'Anton';src:url(fonts/Anton.ttf) format('truetype');font-display:swap}
+:root{--lime:#a2ff00;--ink:#272324;--pink:#ec166c;--u:calc(100vw / 600);color-scheme:normal}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:#fff;font:17px/1.45 Helvetica,Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+.page{overflow:clip}
+.flip{transform:scaleX(-1)}
+a{color:inherit}
+.mc{font-family:'Merchant Copy','Courier New',monospace;font-weight:400}
+.an{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400}
+.fs{font-size:calc(var(--fs) * var(--u));line-height:1}
+section,footer{position:relative;overflow:clip}
+.lime{background:var(--lime);color:var(--ink)}
+.dark{background:var(--ink);color:#fff}
+.lab{color:var(--lime)}
+.lime .lab{color:var(--ink)}
+h2{margin:0;font-weight:400}
+p{margin:0}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ---------- desktop: everything placed on the 1440 x 900 design grid ---------- */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+  :root{--u:min(calc(100vw / 1440), calc(100svh / 900))}
+  section,footer{height:calc(900 * var(--u))}
+  .fr{position:absolute;top:0;left:50%;width:calc(1440 * var(--u));height:100%;margin-left:calc(-720 * var(--u))}
+  .a{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(var(--w,auto) * var(--u))}
+  .a.nw{width:auto;white-space:nowrap}
+  .e{position:absolute;top:calc(var(--y) * var(--u));width:calc(var(--w) * var(--u))}
+  .e.L{left:calc(var(--x) * var(--u))}
+  .e.R{right:calc(var(--x) * var(--u))}
+  .giant{position:absolute;left:0;font-size:calc(100vw / 3.9194);line-height:1;white-space:nowrap;margin-left:calc(-0.0186 * 100vw / 3.9194);pointer-events:none}
+  .cliptop{overflow:visible;clip-path:inset(-200vh -10vw 0 -10vw)}
+  .phone{display:none!important}
+}
+/* ---------- phone and portrait: the same sections, stacked ---------- */
+@media not ((min-width:900px) and (min-aspect-ratio:1/1)){
+  section,footer{padding:32px 20px 0}
+  .fr{display:block}
+  .a{display:block;margin:0 0 16px}
+  .e{display:block;width:calc(100% + 40px);max-width:none;margin:8px -20px 0}
+  .giant{font-size:calc((100vw - 40px) / 3.9194);line-height:.86;margin:16px 0 0;pointer-events:none}
+  #top .giant{order:3}
+  #top{display:flex;flex-direction:column} #top .fr{order:1}
+  nav.tapes{flex-wrap:wrap;gap:8px}
+  nav.tapes a{width:auto;padding:6px 12px 2px;height:auto;font-size:20px}
+  .logo b{font-size:40px} .logo img{width:34px}
+  .fox{width:100%;margin:8px auto 0}
+  .stat{display:inline-block;margin:6px 18px 24px 0;text-align:center}
+  .stores{display:inline-block;width:auto} .stores img{height:22px;width:auto}
+  .strip img{height:auto;width:100%;max-width:420px}
+  .flow{position:relative;height:calc(720 * var(--u));width:calc(349 * var(--u));margin:0 auto 8px}
+  .panel{display:none!important}
+  .chips{flex-wrap:wrap;gap:8px}
+  #rtitle{white-space:normal}
+  .roster{font-size:12px;line-height:18px;white-space:normal}
+  .thumb{display:none!important}
+  .spin{margin-top:8px}
+  #slots{width:100%;aspect-ratio:1265/1537;height:auto;max-width:520px;margin:0 auto}
+  footer .icons{margin-bottom:24px}
+  footer .giant{margin-top:24px}
+  section .a.stores{position:relative;display:block;width:fit-content}
+  section .stores img{height:24px;width:auto}
+  #releases .strip img{height:auto;width:100%} #releases .a.strip{width:100%;max-width:420px}
+  section .a.stat{transform:none}
+  .flow{overflow:hidden;height:calc(900 * var(--u))!important}
+  #top .giant{font-size:calc((100vw - 40px) / 3.9194)!important;margin-left:0!important}
+  footer{display:flex;flex-direction:column} footer .fr{order:1} footer .e{order:2} footer .giant{order:3}
+  #partners{display:flex;flex-direction:column} #partners .fr{order:1} #partners .e{order:2}
+  #artists{display:flex;flex-direction:column} #artists .fr{order:1} #artists .e{order:2}
+}
+@media (min-width:900px) and (min-aspect-ratio:1/1){ img{max-width:none} }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- 1 · HERO -->
+<style>
+#top{z-index:1}
+#top .giant{color:var(--ink)}
+.logo{display:flex;align-items:center;text-decoration:none;color:var(--ink)}
+.logo img{width:calc(47 * var(--u));height:auto}
+.logo b{font-size:calc(56 * var(--u));line-height:1;margin-left:calc(13.5 * var(--u));font-weight:400}
+nav.tapes{display:flex;gap:calc(17 * var(--u))}
+nav.tapes a{display:grid;place-items:center;width:calc(145 * var(--u));height:calc(48 * var(--u));background:url(img/tape-black.png) center/100% 100% no-repeat;color:#fff;text-decoration:none;font-size:calc(40 * var(--u));line-height:1;padding-top:calc(4 * var(--u))}
+nav.tapes a.on,nav.tapes a:hover{background-image:url(img/tape-pink.png)}
+.fox{z-index:2}
+</style>
+<section id="top" class="lime" aria-label="Jambutek Recordings">
+ <div class="giant an" aria-hidden="true" style="font-size:calc(100vw / 3.7113);margin-left:-5.5556vw;top:calc(566 * var(--u) - 0.0642 * 100vw / 3.7113)">JAMBUTEK</div>
+ <div class="fr">
+  <a class="logo a nw an" href="#top" style="--x:70;--y:71;" aria-label="Jambutek, back to top"><img src="img/logo-icon.png" alt=""><b>JAMBUTEK</b></a>
+  <nav class="tapes a nw mc" style="--x:575;--y:72;" aria-label="Sections">
+   <a href="#about">ABOUT</a><a href="#artists">ARTISTS</a><a href="#releases">RELEASES</a><a href="#studio">STUDIO</a><a href="#merch" title="Merch is coming soon">MERCH</a>
+  </nav>
+  <img class="a fox" style="--x:223.1;--y:120.1;--w:970.1;" src="anim/fox.webp" alt="Animated fox in a kimono waving two fans" width="626" height="626">
+ </div>
+</section>
+
+<!-- 2 · ABOUT -->
+<style>
+#about{z-index:2}
+.stats{display:flex}
+.a.stat{transform:translateX(-50%);text-align:center}
+.stat b{display:block;color:var(--lime);font-size:calc(73.9 * var(--u));line-height:1;font-weight:400}
+.stat span{display:block;font-size:calc(18.1 * var(--u));line-height:1;margin-top:calc(5 * var(--u));letter-spacing:.01em}
+.stores{position:relative}.a.stores{position:absolute}
+.stores img{width:100%;height:auto}
+.stores a{position:absolute;top:0;bottom:0}
+.body{font-size:calc(28.13 * var(--u));line-height:calc(37.5 * var(--u))}
+</style>
+<section id="about" class="dark cliptop" aria-labelledby="h-about">
+ <div class="fr">
+  <h2 id="h-about" class="a nw an fs lab" style="--x:70.7;--y:113.22;--fs:73.17;">RIPE SINCE 2014</h2>
+  <p class="a body" style="--x:70.3;--y:209.5;--w:533;">Sri Lanka’s longest running electronic music label, Jambutek Recordings champions alternative sounds and local talent. Rooted in Colombo’s underground, the label releases music by producers from the island and around the world, exploring the fringes of minimal house, dub-techno, UKG, and breakbeats.</p>
+  <div class="a stores" style="--x:69;--y:536;--w:251;"><img src="img/stores-a.png" alt="Beatport and Bandcamp"><a href="#" style="left:0;width:38%" aria-label="Jambutek on Beatport"></a><a href="#" style="left:53%;width:47%" aria-label="Jambutek on Bandcamp"></a></div>
+  <div class="a stores" style="--x:332;--y:537;--w:133;"><img src="img/stores-b.png" alt="SoundCloud"><a href="#" style="left:0;width:100%" aria-label="Jambutek on SoundCloud"></a></div>
+  <div class="a an stat" style="--x:100.25;--y:705.25;"><b>12</b><span style="font-family:Helvetica,Arial,sans-serif">YEARS</span></div>
+  <div class="a an stat" style="--x:216.1;--y:705.25;"><b>50</b><span style="font-family:Helvetica,Arial,sans-serif">ARTISTS</span></div>
+  <div class="a an stat" style="--x:324.75;--y:705.25;"><b>60</b><span style="font-family:Helvetica,Arial,sans-serif">MIXES</span></div>
+  <div class="a an stat" style="--x:444.25;--y:705.25;"><b>70</b><span style="font-family:Helvetica,Arial,sans-serif">RELEASES</span></div>
+ </div>
+ <img class="e R" style="--x:-282.20000000000005;--y:-135;--w:1184.2;" src="anim/snail.webp" alt="Animated snail-hedgehog creature licking a dripping shell" width="1280" height="1280">
+</section>
+
+<!-- 3 · PARTNERS -->
+<style>
+#partners{z-index:3}
+.ka{font-family:Karla,Helvetica,Arial,sans-serif;font-size:calc(28 * var(--u));line-height:calc(33.6 * var(--u))}
+</style>
+<section id="partners" class="lime" aria-labelledby="h-partners">
+ <img class="e L flip" style="--x:-294.8;--y:-76.9;--w:1228.5;" src="anim/dino.webp" alt="Animated green dinosaur in sunglasses breathing fire" width="1024" height="1024">
+ <div class="fr">
+  <h2 id="h-partners" class="a nw an fs" style="--x:928.1;--y:92.78;--fs:73;">PARTNERS</h2>
+  <p class="a ka" style="--x:927.7;--y:197.0;--w:430;">We work with a number of like-minded organizations on events, outreach programmes, label showcases and more.</p>
+  <img class="a" style="--x:929.75;--y:397.75;--w:383.75;" src="img/partners.png" alt="Partners: FOLD, Goethe-Institut, Memoria, Dots, Peel Experiences, Sick Leave, Bread Modular, Pheek Mix and Mastering, Distilled'n">
+ </div>
+</section>
+
+<!-- 4 · BACK CATALOGUE -->
+<style>
+#releases{z-index:4}
+.small{font-size:calc(22 * var(--u));line-height:1}
+#rtitle{font-size:calc(34.6 * var(--u));line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rmeta{font-size:calc(34.6 * var(--u));line-height:1;white-space:nowrap}
+.body u{text-decoration:underline;text-underline-offset:calc(5 * var(--u));text-decoration-thickness:calc(1.5 * var(--u))}
+.chips{display:flex}
+.chips button{height:calc(41 * var(--u));width:calc(var(--cw) * var(--u));margin-right:calc(var(--cg) * var(--u));padding:calc(4 * var(--u)) 0 0;border:0;background:url(img/tape-black.png) center/100% 100% no-repeat;color:#fff;font:400 calc(34.6 * var(--u))/1 'Merchant Copy',monospace;cursor:pointer;white-space:nowrap}
+.chips button[aria-pressed=true]{background-image:url(img/tape-lime.png);color:#000}
+.chips button:hover{color:var(--lime)}.chips button[aria-pressed=true]:hover{color:#000}
+.flow{height:calc(900 * var(--u));perspective:calc(1300 * var(--u));outline:none;touch-action:none;cursor:grab;user-select:none}
+.flow:focus-visible{outline:2px dashed var(--lime);outline-offset:-4px}
+.cv{position:absolute;left:0;top:calc(273.5 * var(--u));width:calc(348 * var(--u));height:calc(348 * var(--u));border:0;padding:0;background:#222 center/cover no-repeat;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .35s;display:grid;place-items:center;color:#fff;font:400 calc(90 * var(--u)) Anton,sans-serif;cursor:pointer}
+.cv.disc{background-size:88%;background-color:#111}
+.panel{background:#141414;height:calc(774.5 * var(--u))}
+.panel button{position:absolute;left:calc(31.5 * var(--u));width:calc(48 * var(--u));height:calc(48 * var(--u));border-radius:50%;border:calc(2 * var(--u)) solid #fff;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.panel button svg{width:calc(14 * var(--u))}
+.panel button:hover{border-color:var(--lime);color:var(--lime)}
+.trk{position:absolute;left:calc(52.5 * var(--u));top:calc(90.5 * var(--u));width:calc(6.5 * var(--u));height:calc(574 * var(--u));background:#efefef;border-radius:99px;cursor:pointer}
+.trk::before{content:"";position:absolute;inset:calc(-6 * var(--u)) calc(-10 * var(--u))}
+.fill{position:absolute;left:0;top:0;width:100%;background:#e9414b;border-radius:99px}
+.knob{position:absolute;left:50%;width:calc(15.5 * var(--u));height:calc(15.5 * var(--u));margin:calc(-7.75 * var(--u)) 0 0 calc(-7.75 * var(--u));border-radius:50%;background:#e9414b}
+.strip a{position:absolute;top:0;bottom:0}
+</style>
+<section id="releases" class="dark" aria-labelledby="h-rel">
+ <div class="fr">
+  <h2 id="h-rel" class="a nw an fs lab" style="--x:70.7;--y:87.92;--fs:73.17;">BACK CATALOGUE</h2>
+  <p class="a body" style="--x:69;--y:185.3;--w:511;">From the first digital EPs to sold-out vinyl, the Jambutek back catalogue maps a decade of Sri Lanka’s electronic underground. Each release brings together producers from the island and around the world, with a one-of-a-kind cover by artist and illustrator, <u title="Ruwangi Amarasinghe">Roo</u>.</p>
+  <div class="a nw mc small lab" style="--x:70.5;--y:504.25;">SELECTED</div>
+  <div class="a an" id="rtitle" style="--x:70.5;--y:529.74;--w:720;" aria-live="polite"></div>
+  <div class="a mc" id="rmeta" style="--x:70.3;--y:565.05;"></div>
+  <div class="a nw mc small lab" style="--x:70.5;--y:629.15;">LISTEN/BUY</div>
+  <div class="a stores strip" id="buy" style="--x:70;--y:664;--w:619;"><img src="img/stores-5.png" alt="Beatport, Bandcamp, Spotify, Apple Music, SoundCloud"></div>
+  <div class="a nw mc small lab" style="--x:70.5;--y:730.75;">SORT</div>
+  <div class="a chips" id="chips" style="--x:70;--y:764;" role="group" aria-label="Sort releases"></div>
+  <div class="a flow" id="flow" style="--x:907;--y:0;--w:349;" tabindex="0" role="listbox" aria-label="Back catalogue. Scroll, drag or use the up and down arrow keys."></div>
+  <div class="a panel" style="--x:1283;--y:70;--w:85;">
+   <button id="fup" style="top:calc(27 * var(--u))" aria-label="Previous release"><svg class="chev" viewBox="0 0 40 24" aria-hidden="true"><path d="M4 21 L20 5 L36 21" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/></svg></button>
+   <div class="trk" id="trk" role="slider" tabindex="0" aria-label="Position in catalogue" aria-valuemin="1"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div>
+   <button id="fdn" style="top:calc(680.5 * var(--u))" aria-label="Next release"><svg class="chev" viewBox="0 0 40 24" aria-hidden="true"><path d="M4 3 L20 19 L36 3" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/></svg></button>
+  </div>
+ </div>
+</section>
+
+<!-- 5 · ARTIST ROSTER -->
+<style>
+#artists{z-index:5}
+.roster{list-style:none;margin:0;padding:0;font-family:Karla,Helvetica,Arial,sans-serif;font-size:calc(12.5 * var(--u));line-height:calc(17.33 * var(--u));white-space:nowrap}
+.roster b{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:.06em}
+</style>
+<section id="artists" class="lime cliptop" aria-labelledby="h-art">
+ <img class="e L flip" style="--x:-326.8;--y:-178.8;--w:1200.8;" src="anim/bubble.webp" alt="Animated character in a striped scarf blowing a pink bubblegum bubble" width="1024" height="1024">
+ <div class="fr">
+  <h2 id="h-art" class="a nw an fs" style="--x:818.2;--y:94.28;--fs:73;">ARTIST ROSTER</h2>
+  <ul class="a roster" style="--x:818;--y:212.59;"><li><b>ABRANTES</b> (Brazil)</li><li><b>AFTAHRS</b> (UK)</li><li><b>AGUS GARCIA</b> (Argentina)</li><li><b>AGUSTIN BARBEI</b> (Argentina)</li><li><b>A-JAY</b> (Sri Lanka)</li><li><b>ALEXXO</b> (Sri Lanka)</li><li><b>APOTEOZ</b> (UK)</li><li><b>ARIS</b> (Italy)</li><li><b>ASVAJIT</b> (Sri Lanka)</li><li><b>AUDIO UNITS</b> (India)</li><li><b>AWSI</b> (Argentina)</li><li><b>SEBASTIAN ALBRECHT</b> (Germany)</li><li><b>BARBARA ALVAREZ</b> (Mexico)</li><li><b>BEN THOMPSON</b> (Unconfirmed)</li><li><b>BLIND MINDED</b> (UK)</li><li><b>BLURRY SLUR</b> (India)</li><li><b>BRUNO BERNADES</b> (Brazil)</li><li><b>CHRAM</b> (Spain)</li><li><b>CUE MATIC</b> (Sri Lanka)</li><li><b>CURIO</b> (Sri Lanka)</li><li><b>DENSO</b> (Venezuela)</li><li><b>DINELKA</b> (Sri Lanka)</li><li><b>DJ BRAVER</b> (Argentina)</li><li><b>DJ SHIYAM</b> (Sri Lanka)</li><li><b>FLIPPY</b> (Sri Lanka)</li><li><b>FLY DISTRICT</b> (Colombia)</li><li><b>FUNKYTINO</b> (UK)</li><li><b>GEVE</b> (Sri Lanka)</li><li><b>GUS BONANI</b> (Argentina)</li><li><b>HAMZA</b> (India)</li><li><b>HANGORA</b> (France)</li><li><b>HOSTOX</b> (Romania)</li><li><b>JAMER</b> (Argentina)</li><li><b>JAMES REID</b> (UK)</li></ul>
+  <ul class="a roster" style="--x:1133.7;--y:212.59;"><li><b>JAP</b> (Canada)</li><li><b>JO.AN JULIAN</b> (Dominican Rep)</li><li><b>JOSEPH V</b> (Italy)</li><li><b>JOTA</b> (Argentina)</li><li><b>KEN AOKI</b> (Japan)</li><li><b>KENDERS</b> (USA)</li><li><b>KEVIN ARGA</b> (Argentina)</li><li><b>KNATE KOTI</b> (South Africa)</li><li><b>LOW VOLUME</b> (Germany)</li><li><b>LUDOWICK</b> (Barcelona)</li><li><b>MADNESS BA</b> (Portugal)</li><li><b>MAX SIVKOV</b> (Russia)</li><li><b>MBIUS</b> (Germany)</li><li><b>MEHLOR</b> (UK)</li><li><b>MENIMAL</b> (Maldives)</li><li><b>TOM MEYER / MYR</b> (UK)</li><li><b>NIC DAVID</b> (UK)</li><li><b>NIGEL PERERA</b> (Sri Lanka)</li><li><b>NIKIZI</b> (France)</li><li><b>NIU</b> (Mexico)</li><li><b>OVERSHIFT</b> (USA)</li><li><b>PATRICK ZIGON</b> (Germany)</li><li><b>PAWAS</b> (Germany)</li><li><b>PHEEK</b> (Canada)</li><li><b>PRODOT</b> (Argentina)</li><li><b>RAMACOD</b> (Portugal)</li><li><b>RUPERT ELLIS</b> (UK)</li><li><b>S II P</b> (Estonia)</li><li><b>SOLEMN</b> (Argentina)</li><li><b>SWEETIE</b> (Sri Lanka)</li><li><b>TEX TURE</b> (Portugal)</li><li><b>VAN LUUP</b> (Sri Lanka)</li><li><b>WOOKA</b> (France)</li><li><b>ZAMBIANCKI</b> (Italy)</li></ul>
+ </div>
+</section>
+
+<!-- 6 · XTRA FUN -->
+<style>
+#studio{z-index:6}
+.thumb{background:#2e2a2b;height:calc(226.5 * var(--u))}
+.playroom{display:grid;place-items:center;width:calc(312 * var(--u));height:calc(41 * var(--u));background:url(img/btn-playroom.png) center/100% 100% no-repeat;color:#000;text-decoration:none;font-size:calc(34.6 * var(--u));line-height:1;padding-top:calc(4 * var(--u))}
+.playroom:hover{filter:brightness(1.08)}
+.spin{display:flex;align-items:center;gap:calc(16 * var(--u));background:none;border:0;padding:0;color:var(--lime);font:400 calc(63.4 * var(--u))/1 'Merchant Copy',monospace;cursor:pointer}
+.spin .chev.r{width:calc(21 * var(--u));height:calc(37 * var(--u))}
+.spin:hover{color:#fff}
+#slots{border:0;background:transparent;color-scheme:normal}
+</style>
+<section id="studio" class="dark" aria-labelledby="h-fun">
+ <div class="fr">
+  <h2 id="h-fun" class="a nw an fs lab" style="--x:73.7;--y:95.02;--fs:73.17;">XTRA FUN</h2>
+  <p class="a body" style="--x:72;--y:192.4;--w:668;">From the first digital EPs to sold-out vinyl, the Jambutek back catalogue maps a decade of Sri Lanka’s electronic underground. Each release brings together producers from the island and around the world, with a one-of-a-kind cover by artist.</p>
+  <div class="a nw mc small lab" style="--x:72.5;--y:448.25;">BROWSER BASED EXPERIENCE</div>
+  <div class="a thumb" style="--x:72;--y:485.5;--w:287.5;" aria-hidden="true"></div>
+  <div class="a thumb" style="--x:378;--y:485.5;--w:288;" aria-hidden="true"></div>
+  <a class="a playroom mc" style="--x:72;--y:750;" href="#playroom">CHECK OUT THE PLAYROOM</a>
+  <button class="a spin nw" id="spin" style="--x:405;--y:740.18;">OR JUST SPIN <svg class="chev r" viewBox="0 0 24 40" aria-hidden="true"><path d="M4 4 L20 20 L4 36" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/></svg></button>
+  <iframe class="a" id="slots" style="--x:762.04;--y:51.78;--w:653.35;height:calc(793.83 * var(--u))" src="slots.html?embed" title="Jambutek slot machine: pull the lever to spin" loading="lazy" allow="autoplay"></iframe>
+ </div>
+</section>
+
+<!-- 7 · FOOTER -->
+<style>
+footer{z-index:7}
+footer .big{font-size:calc(63.4 * var(--u));line-height:1;color:var(--lime);text-decoration:none;display:flex;align-items:center;gap:calc(28 * var(--u))}
+footer .big .chev{width:calc(44 * var(--u));height:calc(27 * var(--u))}
+footer a.big:hover{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;font-size:calc(43.4 * var(--u));line-height:calc(33 * var(--u))}
+footer ul a,.mail{text-decoration:none}
+footer ul a:hover,.mail:hover{color:var(--lime)}
+.mail{font-size:calc(43.4 * var(--u));line-height:1}
+.icons{display:flex;gap:calc(17 * var(--u))}
+.icons a{display:block;width:calc(34 * var(--u));height:calc(34 * var(--u))}
+.icons img{width:100%;height:100%}
+.icons a:hover{opacity:.7}
+footer .giant{color:var(--lime);z-index:2}
+</style>
+<footer id="more" class="dark cliptop" style="position:relative">
+ <img class="e R flip" style="--x:-141.4;--y:-113.6;--w:828.9;" src="anim/cat.webp" alt="Animated blue cat twirling an umbrella and holding a teddy bear" width="1024" height="1024">
+ <div class="giant an" aria-hidden="true" style="top:calc(587.5 * var(--u) - 0.0642 * 100vw / 3.9194)">JAMBUTEK</div>
+ <div class="fr">
+  <a class="a nw mc big" style="--x:72;--y:78.18;" href="#top">BACK TO TOP <svg class="chev" viewBox="0 0 40 24" aria-hidden="true"><path d="M4 21 L20 5 L36 21" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/></svg></a>
+  <div class="a nw mc big" style="--x:488;--y:78.18;" aria-hidden="true">MORE STUFF <svg class="chev" viewBox="0 0 40 24" aria-hidden="true"><path d="M4 3 L20 19 L36 3" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/></svg></div>
+  <ul class="a nw mc" style="--x:488;--y:144.75;" aria-label="More stuff">
+   <li><a href="#team">- Our Team</a></li><li><a href="mailto:demos@jambutek.com">- Demos</a></li><li><a href="#studio">- Studio</a></li><li><a href="#downloads">- Downloads</a></li>
+  </ul>
+  <div class="a nw mc big" style="--x:65;--y:410.18;">TRACK US</div>
+  <div class="a icons" style="--x:72;--y:483;"><a href="#" aria-label="Jambutek on Instagram"><img src="img/instagram-white.svg" alt=""></a><a href="#" aria-label="Jambutek on Facebook"><img src="img/facebook-white.svg" alt=""></a><a href="#" aria-label="Jambutek on Discord"><img src="img/discord-white.svg" alt=""></a><a href="#" aria-label="Jambutek on Bandcamp"><img src="img/bandcamp-white.svg" alt=""></a><a href="#" aria-label="Jambutek on Beatport"><img src="img/beatport-white.svg" alt=""></a><a href="#" aria-label="Jambutek on SoundCloud"><img src="img/soundcloud-white.svg" alt=""></a></div>
+  <div class="a nw mc big" style="--x:488;--y:410.18;">REACH OUT</div>
+  <a class="a nw mc mail" style="--x:490;--y:468.25;" href="mailto:info@jambutek.com">info@jambutek.com</a>
+ </div>
+</footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const R=[{"k": "ep", "cat": "JBTK041", "t": "Restless EP", "img": "c10.jpg"}, {"k": "ep", "cat": "JBTK040", "t": "Freak Em' Up", "img": "c01.jpg"}, {"k": "ep", "cat": "JBTK039", "t": "Kimono EP", "img": "c19.jpg"}, {"k": "ep", "cat": "JBTK038", "t": "Hidden Worlds EP", "img": "c11.jpg"}, {"k": "ep", "cat": "JBTK037", "t": "El Deshielo EP", "img": "c02.jpg"}, {"k": "ep", "cat": "JBTK036", "t": "Do You Copy EP", "img": "c20.jpg"}, {"k": "ep", "cat": "JBTK035", "t": "Undivided EP", "img": "c16.jpg", "a": "Pawas", "y": "2018"}, {"k": "ep", "cat": "JBTK034", "t": "Break By Break EP", "img": "c12.jpg"}, {"k": "ep", "cat": "JBTK033", "t": "Gunda EP", "img": "c03.jpg"}, {"k": "ep", "cat": "JBTK032", "t": "Vigilant EP", "img": "c21.jpg"}, {"k": "ep", "cat": "JBTK031", "t": "Hide & Seek EP", "img": "c13.jpg"}, {"k": "ep", "cat": "JBTK030", "t": "Uii EP", "img": "c04.jpg"}, {"k": "ep", "cat": "JBTK029", "t": "Therapy EP", "img": "c22.jpg"}, {"k": "ep", "cat": "JBTK028", "t": "Constellation", "img": "c14.jpg"}, {"k": "ep", "cat": "JBTK027", "t": "Entomologia EP", "img": "c05.jpg"}, {"k": "ep", "cat": "JBTK026", "t": "Flute Soup EP", "img": "c23.jpg"}, {"k": "ep", "cat": "JBTK025", "t": "Nothin' But Misery EP", "img": "c15.jpg"}, {"k": "ep", "cat": "JBTK024", "t": "Paprika + Bits EP", "img": "c06.jpg"}, {"k": "ep", "cat": "JBTK023", "t": "Puppy Desserts EP", "img": "c24.jpg"}, {"k": "ep", "cat": "JBTK022", "t": "Kolabeets EP", "img": "c07.jpg"}, {"k": "ep", "cat": "JBTK021", "t": "Unit EP", "img": "c25.jpg"}, {"k": "ep", "cat": "JBTK020", "t": "Gloomy EP", "img": "c17.jpg"}, {"k": "ep", "cat": "JBTK019", "t": "Ophelia EP", "img": "c08.jpg"}, {"k": "ep", "cat": "JBTK018", "t": "Noodle Diaries EP", "img": "c26.jpg"}, {"k": "ep", "cat": "JBTK017", "t": "Crane EP", "img": "c18.jpg"}, {"k": "ep", "cat": "JBTK016", "t": "Ghost Robot Machine", "img": "c09.jpg"}, {"k": "ep", "cat": "JBTK015", "t": "UFO Coming EP", "img": "c27.jpg"}, {"k": "ep", "cat": "JBTK014", "t": "Page 46 EP", "img": "r1.jpg"}, {"k": "ep", "cat": "JBTK013", "t": "Vacuum EP", "img": "r2.jpg"}, {"k": "va", "cat": "VA", "t": "VA compilation", "img": "va1.jpg"}, {"k": "va", "cat": "VA", "t": "VA compilation", "img": "va2.jpg"}, {"k": "wax", "cat": "JMBWX002", "t": "JambuWax 002", "a": "Prodot, Mehlor, Mbius", "y": "2021", "img": "wax2a.webp", "disc": 1}, {"k": "wax", "cat": "JMBWX001", "t": "JambuWax 001", "a": "AWSI, Prodot, Asvajit", "y": "2019", "img": "wax1a.webp", "disc": 1}, {"k": "mix", "cat": "Jambucast 54", "t": "Jambucast 54", "a": "Skiba", "img": "jc54.jpg"}, {"k": "mix", "cat": "Jambucast 52", "t": "Jambucast 52", "a": "Nigel Perera", "img": "jc52.jpg"}, {"k": "mix", "cat": "Jambucast 010", "t": "Jambucast 010", "a": "Cue-Matic", "num": "010"}, {"k": "mix", "cat": "Jambucast 009", "t": "Jambucast 009", "a": "Asvajit", "num": "009"}, {"k": "mix", "cat": "Jambucast 008", "t": "Jambucast 008", "a": "Nigel Perera", "num": "008"}, {"k": "mix", "cat": "Jambucast 007", "t": "Jambucast 007", "a": "Fly District", "num": "007"}, {"k": "mix", "cat": "Jambucast 006", "t": "Jambucast 006", "a": "Tief", "num": "006"}, {"k": "mix", "cat": "Jambucast 005", "t": "Jambucast 005", "a": "Asvajit", "num": "005"}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q=s=>encodeURIComponent('Jambutek '+s);
+const STORES=[['Beatport',r=>'https://www.beatport.com/search?q='+q(r.t)],['Bandcamp',r=>'https://bandcamp.com/search?q='+q(r.t)],['Spotify',r=>'https://open.spotify.com/search/'+q(r.t)],['Apple Music',r=>'https://music.apple.com/us/search?term='+q(r.t)],['SoundCloud',r=>'https://soundcloud.com/search?q='+q(r.t)]];
+const SPOTS=[[0,15.4],[21.6,16.9],[44.4,13.1],[63.5,11],[80.8,19.2]];
+const groups=[['All',R],['EPs',R.filter(r=>r.k==='ep')],['Compilations',R.filter(r=>r.k==='va')],['Vinyl',R.filter(r=>r.k==='wax')],['Mixes',R.filter(r=>r.k==='mix')]];
+const flow=$('#flow'),trk=$('#trk');
+let list=R,cur=R.findIndex(r=>r.cat==='JBTK035'),els=[];
+const cols=['#e9414b','#3d6db5','#3fbfa6'];
+function build(){
+  flow.innerHTML=list.map((r,i)=>`<button class="cv${r.disc?' disc':''}" data-i="${i}" role="option" aria-label="${esc(r.cat+' '+r.t)}" style="${r.img?`background-image:url(img/${r.img})`:`background:${cols[i%3]}`}">${r.num?esc(r.num):''}</button>`).join('');
+  els=[...flow.children];trk.setAttribute('aria-valuemax',list.length);lay();
+}
+function lay(){
+  const u=flow.clientWidth/349,H=flow.clientHeight,S=348*u,top=(H-S)/2;
+  els.forEach((el,i)=>{const d=i-cur,a=Math.abs(d),g=Math.sign(d);
+    el.style.top=top+'px';
+    el.style.transform=d===0?'none':`translateY(${g*(246+a*92)*u}px) translateZ(${(-60-a*10)*u}px) rotateX(${-g*48}deg)`;
+    el.style.filter=d===0?'none':`grayscale(1) brightness(${Math.max(.5,.95-a*.06)})`;
+    el.style.opacity=a>6?0:1;el.style.zIndex=100-a;el.setAttribute('aria-selected',d===0);el.tabIndex=-1;});
+  const r=list[cur];
+  $('#rtitle').textContent=(r.a?r.a+' - ':'')+(r.k==='mix'?r.cat:r.t);
+  $('#rtitle').style.textTransform='uppercase';
+  $('#rmeta').textContent=[r.y,r.k==='mix'?'MIX':r.cat].filter(Boolean).join(' / ');
+  $('#buy').querySelectorAll('a').forEach(x=>x.remove());
+  STORES.forEach(([n,f],k)=>{const x=document.createElement('a');x.href=f(r);x.target='_blank';x.rel='noopener';x.setAttribute('aria-label',n+': search for '+r.t);x.style.left=SPOTS[k][0]+'%';x.style.width=SPOTS[k][1]+'%';$('#buy').appendChild(x)});
+  const p=list.length>1?cur/(list.length-1):0;
+  $('#fill').style.height=(p*100)+'%';$('#knob').style.top=(p*100)+'%';
+  trk.setAttribute('aria-valuenow',cur+1);trk.setAttribute('aria-valuetext',r.cat+' '+r.t);
+}
+const go=n=>{n=Math.max(0,Math.min(list.length-1,n));if(n!==cur){cur=n;lay()}};
+const CW=[[102,14],[102,14],[218,15],[130,9],[130,0]];
+$('#chips').innerHTML=groups.map(([n,l],k)=>`<button data-k="${k}" aria-pressed="${k===0}" style="--cw:${CW[k][0]};--cg:${CW[k][1]}">${n} ${l.length}</button>`).join('');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=groups[+b.dataset.k];list=g[1];cur=0;for(const x of $('#chips').children)x.setAttribute('aria-pressed',x===b);build()};
+let acc=0;flow.addEventListener('wheel',e=>{e.preventDefault();acc+=e.deltaY;if(Math.abs(acc)>45){go(cur+Math.sign(acc));acc=0}},{passive:false});
+let py=null,moved=false;
+flow.addEventListener('pointerdown',e=>{py=e.clientY;moved=false;flow.setPointerCapture(e.pointerId)});
+flow.addEventListener('pointermove',e=>{if(py===null)return;const dy=e.clientY-py;if(Math.abs(dy)>34){go(cur+(dy<0?1:-1));py=e.clientY;moved=true}});
+flow.addEventListener('pointerup',e=>{const was=py!==null;py=null;if(!moved&&was){const b=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains('cv'));if(b)go(+b.dataset.i)}});
+flow.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){go(cur+1);e.preventDefault()}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){go(cur-1);e.preventDefault()}};
+trk.onkeydown=flow.onkeydown;
+$('#fup').onclick=()=>go(cur-1);$('#fdn').onclick=()=>go(cur+1);
+const fromY=y=>{const b=trk.getBoundingClientRect();go(Math.round(Math.max(0,Math.min(1,(y-b.top)/b.height))*(list.length-1)))};
+let dragT=false;trk.addEventListener('pointerdown',e=>{dragT=true;trk.setPointerCapture(e.pointerId);fromY(e.clientY)});
+trk.addEventListener('pointermove',e=>{if(dragT)fromY(e.clientY)});trk.addEventListener('pointerup',()=>dragT=false);
+const ro=new ResizeObserver(()=>lay());ro.observe(flow);
+build();
+
+/* the lever, pulled from outside the machine */
+$('#spin').onclick=()=>{const f=$('#slots');try{f.contentWindow.postMessage('jambutek-spin','*')}catch(e){}};
+
+/* nav: the section you're in gets the pink tape */
+const map={top:'about',about:'about',partners:'about',releases:'releases',artists:'artists',studio:'studio'};
+const navs=[...document.querySelectorAll('nav.tapes a')];
+const io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=map[en.target.id];navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id))}},{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+}
+</script>
+</body>
+</html>
