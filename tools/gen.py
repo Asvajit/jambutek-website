@@ -81,6 +81,8 @@ img{{display:block;max-width:100%;height:auto}}
 .page{{overflow:clip}}
 .flip{{transform:scaleX(-1)}}
 .e,.fox,.giant{{pointer-events:none}}
+.ch{{aspect-ratio:1}}
+.ch>img{{display:block;width:100%;height:100%;max-width:none}}
 .a{{z-index:60}}
 .giant{{z-index:5}}
 .e,.a.fox{{z-index:10}}
@@ -126,6 +128,7 @@ p{{margin:0}}
   nav.tapes a{{width:auto;padding:6px 12px 2px;height:auto;font-size:20px}}
   .logo b{{font-size:40px}} .logo img{{width:34px}}
   .fox{{width:100%;margin:8px auto 0}}
+  .e{{clip-path:none}}
   .stat{{display:inline-block;margin:6px 18px 24px 0;text-align:center}}
   .stores{{display:inline-block;width:auto}} .stores img{{height:22px;width:auto}}
   .strip img{{height:auto;width:100%;max-width:420px}}
@@ -153,10 +156,10 @@ p{{margin:0}}
 </style>
 </head>
 <body>
-<!-- DITHER TEXTURE: start. Sits above backgrounds and illustrations, below text, logos and controls. To remove, delete this block (or open the site with ?nodither to compare). Strength = opacity. -->
-<style>#dither{{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.16;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAmUlEQVR4XnWPIQoCUQBE34hhg9GwwQN4BfsWwajB4AE8ghfwCp5AbBu1Wb2CJ5BNRrE9+ahgMT0GhscMqkBfPQONegeGagvMe0m26iZJpT6THNRlkrF67al1ku6HpfQtVwA3dQTs1RXwUAfAUZ0VA0n4x7LhpE6TTNRLkp26TlKrXTF03/BhleSpb5YN5WkfOKsNcFeHQKsuXkdTfAGWgS6KAAAAAElFTkSuQmCC) 0 0/16px 16px;image-rendering:pixelated}}</style>
-<div id="dither" aria-hidden="true"></div>
-<script>if(/[?&]nodither/.test(location.search))document.getElementById('dither').remove()</script>
+<!-- DITHER TEXTURE: start. Only on the five characters: each .dz layer is masked by its character's own animation. To remove, delete this block and the <i class="dz"> tags (or open the site with ?nodither to compare). Strength = opacity. -->
+<style>.dz{{position:absolute;inset:0;pointer-events:none;opacity:.16;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAmUlEQVR4XnWPIQoCUQBE34hhg9GwwQN4BfsWwajB4AE8ghfwCp5AbBu1Wb2CJ5BNRrE9+ahgMT0GhscMqkBfPQONegeGagvMe0m26iZJpT6THNRlkrF67al1ku6HpfQtVwA3dQTs1RXwUAfAUZ0VA0n4x7LhpE6TTNRLkp26TlKrXTF03/BhleSpb5YN5WkfOKsNcFeHQKsuXkdTfAGWgS6KAAAAAElFTkSuQmCC) 0 0/16px 16px;image-rendering:pixelated;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}}
+.nodither .dz{{display:none}}</style>
+<script>if(/[?&]nodither/.test(location.search))document.documentElement.classList.add('nodither')</script>
 <!-- DITHER TEXTURE: end -->
 <div class="page">
 
@@ -181,7 +184,7 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
   <nav class="tapes a nw mc" {a(575, 72)} aria-label="Sections">
    <a href="#about">ABOUT</a><a href="#artists">ARTISTS</a><a href="#releases">RELEASES</a><a href="#studio">STUDIO</a><a href="#merch" title="Merch is coming soon">MERCH</a>
   </nav>
-  <img class="a fox" {a(223.1, 120.1, 970.1)} src="anim/fox.webp" alt="Animated fox in a kimono waving two fans" width="626" height="626">
+  <div class="a fox ch" {a(223.1, 120.1, 970.1)}><img crossorigin="anonymous" src="anim/fox.webp" alt="Animated fox in a kimono waving two fans" width="626" height="626"><i class="dz" style="--m:url(anim/fox.webp)"></i></div>
  </div>
 </section>
 
@@ -211,7 +214,7 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
   <div class="a an stat" {a(324.75, anton_top(773.5, 73.9))}><b>60</b><span style="font-family:Helvetica,Arial,sans-serif">MIXES</span></div>
   <div class="a an stat" {a(444.25, anton_top(773.5, 73.9))}><b>70</b><span style="font-family:Helvetica,Arial,sans-serif">RELEASES</span></div>
  </div>
- <img class="e R" {a(1440 - 538 - 1184.2, -135, 1184.2, extra="--cb:149.2;")} src="anim/snail.webp" alt="Animated snail-hedgehog creature licking a dripping shell" width="1280" height="1280">
+ <div class="e R ch" {a(1440 - 538 - 1184.2, -135, 1184.2, extra="--cb:149.2;")}><img crossorigin="anonymous" src="anim/snail.webp" alt="Animated snail-hedgehog creature licking a dripping shell" width="1280" height="1280"><i class="dz" style="--m:url(anim/snail.webp)"></i></div>
 </section>
 
 <!-- 3 · PARTNERS -->
@@ -227,7 +230,7 @@ section .a.plogos{{max-width:420px}}
 .ka{{font-family:Karla,Helvetica,Arial,sans-serif;font-size:calc(28 * var(--u));line-height:calc(33.6 * var(--u))}}
 </style>
 <section id="partners" class="lime cliptop" aria-labelledby="h-partners">
- <img class="e L flip" {a(-294.8, -76.9, 1228.5, extra="--cb:251.6;")} src="anim/dino.webp" alt="Animated green dinosaur in sunglasses breathing fire" width="1024" height="1024">
+ <div class="e L flip ch" {a(-294.8, -76.9, 1228.5, extra="--cb:251.6;")}><img crossorigin="anonymous" src="anim/dino.webp" alt="Animated green dinosaur in sunglasses breathing fire" width="1024" height="1024"><i class="dz" style="--m:url(anim/dino.webp)"></i></div>
  <div class="fr">
   <h2 id="h-partners" class="a nw an fs" {a(928.1, anton_top(160.2, 73), fs=73)}>PARTNERS</h2>
   <p class="a ka" {a(927.7, ka_top(223.1, 28, 33.6), 430)}>We work with a number of like-minded organizations on events, outreach programmes, label showcases and more.</p>
@@ -289,7 +292,7 @@ section .a.plogos{{max-width:420px}}
 .roster b{{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:.06em}}
 </style>
 <section id="artists" class="lime cliptop" aria-labelledby="h-art">
- <img class="e L flip" {a(-326.8, -178.8, 1200.8, extra="--cb:122;")} src="anim/bubble.webp" alt="Animated character in a striped scarf blowing a pink bubblegum bubble" width="1024" height="1024">
+ <div class="e L flip ch" {a(-326.8, -178.8, 1200.8, extra="--cb:122;")}><img crossorigin="anonymous" src="anim/bubble.webp" alt="Animated character in a striped scarf blowing a pink bubblegum bubble" width="1024" height="1024"><i class="dz" style="--m:url(anim/bubble.webp)"></i></div>
  <div class="fr">
   <h2 id="h-art" class="a nw an fs" {a(818.2, anton_top(161.7, 73), fs=73)}>ARTIST ROSTER</h2>
   <ul class="a roster" {a(818, ka_top(225.4, 12.5, 17.33))}>{rows(col1)}</ul>
@@ -346,7 +349,7 @@ footer .giant{{color:var(--lime)}}
 
 </style>
 <footer id="more" class="dark cliptop" style="position:relative">
- <img class="e R flip" {a(-141.4, -113.6, 828.9)} src="anim/cat.webp" alt="Animated blue cat twirling an umbrella and holding a teddy bear" width="1024" height="1024">
+ <div class="e R flip ch" {a(-141.4, -113.6, 828.9)}><img crossorigin="anonymous" src="anim/cat.webp" alt="Animated blue cat twirling an umbrella and holding a teddy bear" width="1024" height="1024"><i class="dz" style="--m:url(anim/cat.webp)"></i></div>
  <div class="giant an" aria-hidden="true" style="top:calc(587.5 * var(--u) - 0.0642 * 100vw / 3.9194)">JAMBUTEK</div>
  <div class="fr">
   <a class="a nw mc big" {a(72, mc_top(125, 63.4))} href="#top">BACK TO TOP {up}</a>
