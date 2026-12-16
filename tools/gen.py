@@ -139,7 +139,8 @@ p{{margin:0}}
   .panel{{display:none!important}}
   .chips{{flex-wrap:wrap;gap:8px}}
   #rtitle{{white-space:normal}}
-  .roster{{font-size:12px;line-height:18px;white-space:normal}}
+  .roster{{font-size:13px;line-height:20px;white-space:normal}} .roster b{{font-size:13px}}
+  section .a.credits{{height:auto;overflow:visible;-webkit-mask:none;mask:none}} .reel{{animation:none}} .reel>ul+ul{{display:none}}
   section .a.thumb{{display:inline-block;position:relative;width:calc(50% - 10px);height:auto;aspect-ratio:287.5/226.5;margin:0 4px 16px 0;vertical-align:top}}
   .spin{{margin-top:8px}}
   #slots{{width:100%;aspect-ratio:1265/1537;height:auto;max-width:520px;margin:0 auto}}
@@ -291,15 +292,20 @@ section .a.plogos{{max-width:420px}}
 <!-- 5 · ARTIST ROSTER -->
 <style>
 
-.roster{{list-style:none;margin:0;padding:0;font-family:Karla,Helvetica,Arial,sans-serif;font-size:calc(12.5 * var(--u));line-height:calc(17.33 * var(--u));white-space:nowrap}}
-.roster b{{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:.06em}}
+.roster{{list-style:none;margin:0;padding:0;font-family:Karla,Helvetica,Arial,sans-serif;font-size:calc(21 * var(--u));line-height:calc(37 * var(--u));white-space:nowrap}}
+.roster b{{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:.06em;font-size:calc(25 * var(--u))}}
+/* SCROLLING CREDITS: the roster crawls upward on a loop and pauses on hover or focus */
+.credits{{height:calc(640 * var(--u));overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}}
+.reel{{animation:crawl 80s linear infinite}}
+.credits:hover .reel,.credits:focus .reel{{animation-play-state:paused}}
+@keyframes crawl{{to{{transform:translateY(-50%)}}}}
+@media (prefers-reduced-motion:reduce){{.credits{{overflow-y:auto}}.reel>ul+ul{{display:none}}}}
 </style>
 <section id="artists" class="lime cliptop" aria-labelledby="h-art">
  <div class="e L flip ch" {a(-326.8, -178.8, 1200.8, extra="--cb:122;")}><img crossorigin="anonymous" src="anim/bubble.webp" alt="Animated character in a striped scarf blowing a pink bubblegum bubble" width="1024" height="1024"><i class="dz" style="--m:url(anim/bubble.webp)"></i></div>
  <div class="fr">
   <h2 id="h-art" class="a nw an fs" {a(818.2, anton_top(161.7, 73), fs=73)}>ARTIST ROSTER</h2>
-  <ul class="a roster" {a(818, ka_top(225.4, 12.5, 17.33))}>{rows(col1)}</ul>
-  <ul class="a roster" {a(1133.7, ka_top(225.4, 12.5, 17.33))}>{rows(col2)}</ul>
+  <div class="a credits" {a(818, 204, 560)} tabindex="0" aria-label="Artist roster, scrolling. Hover or focus to pause."><div class="reel"><ul class="roster">{rows(roster)}</ul><ul class="roster" aria-hidden="true">{rows(roster)}</ul></div></div>
  </div>
 </section>
 
