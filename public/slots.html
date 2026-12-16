@@ -849,7 +849,7 @@ function spinReel(r, target, rampMs, holdMs){
     function settle(now){
       var from = r.y % CYCLE, want = target * CELL;
       var dist = ((want - from) % CYCLE + CYCLE) % CYCLE + CYCLE;   // always one extra turn
-      var s0 = now, DUR = reduce ? 200 : 620;
+      var s0 = now, DUR = reduce ? 200 : 460;
       (function step(t){
         var k = Math.min(1, (t - s0) / DUR);
         r.y = from + dist * (reduce ? k : easeOutBack(k));
@@ -880,9 +880,9 @@ function pull(){
   var res = outcome();
   setTimeout(function(){ loopOn('spin', 0.5, spinRefs); }, 180);
 
-  var base = reduce ? 320 : 880;
+  var base = reduce ? 320 : 480;
   Promise.all(reels.map(function(r, i){
-    return spinReel(r, res[i], reduce ? 120 : 380, base + i * (reduce ? 120 : 420));
+    return spinReel(r, res[i], reduce ? 120 : 300, base + i * (reduce ? 120 : 260));
   })).then(function(){
     loopOff(spinRefs, 0.22);
     machine.classList.remove('spinning');

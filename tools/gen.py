@@ -71,13 +71,14 @@ html = f'''<!DOCTYPE html>
 <style>
 @font-face{{font-family:'Merchant Copy';src:url(fonts/MerchantCopy.ttf) format('truetype');font-display:swap}}
 @font-face{{font-family:'Anton';src:url(fonts/Anton.ttf) format('truetype');font-display:swap}}
-:root{{--lime:#a2ff00;--ink:#272324;--pink:#ec166c;--u:calc(100vw / 600);color-scheme:normal}}
+:root{{--lime:#a2ff00;--ink:#0a0a0a;--pink:#ec166c;--u:calc(100vw / 600);color-scheme:normal}}
 *{{box-sizing:border-box;min-width:0}}
 html{{scroll-behavior:smooth}}
 body{{margin:0;background:var(--ink);color:#fff;font:17px/1.45 Helvetica,Arial,sans-serif;overflow-x:clip}}
 img{{display:block;max-width:100%;height:auto}}
 .page{{overflow:clip}}
 .flip{{transform:scaleX(-1)}}
+.e,.fox,.giant{{pointer-events:none}}
 a{{color:inherit}}
 .mc{{font-family:'Merchant Copy','Courier New',monospace;font-weight:400}}
 .an{{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400}}
@@ -156,7 +157,9 @@ p{{margin:0}}
 .logo b{{font-size:calc(56 * var(--u));line-height:1;margin-left:calc(13.5 * var(--u));font-weight:400}}
 nav.tapes{{display:flex;gap:calc(17 * var(--u))}}
 nav.tapes a{{display:grid;place-items:center;width:calc(145 * var(--u));height:calc(48 * var(--u));background:url(img/tape-black.png) center/100% 100% no-repeat;color:#fff;text-decoration:none;font-size:calc(40 * var(--u));line-height:1;padding-top:calc(4 * var(--u))}}
-nav.tapes a.on,nav.tapes a:hover{{background-image:url(img/tape-pink.png)}}
+nav.tapes a{{transition:transform .28s cubic-bezier(.3,1.9,.5,1)}}
+nav.tapes a:hover,nav.tapes a:focus-visible{{background-image:url(img/tape-pink.png);transform:rotate(-4deg) scale(1.06)}}
+nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{transform:rotate(3.5deg) scale(1.06)}}
 .fox{{z-index:2}}
 </style>
 <section id="top" class="lime" aria-label="Jambutek Recordings">
@@ -175,8 +178,11 @@ nav.tapes a.on,nav.tapes a:hover{{background-image:url(img/tape-pink.png)}}
 #about{{z-index:2}}
 .stats{{display:flex}}
 .a.stat{{transform:translateX(-50%);text-align:center}}
-.stat b{{display:block;color:var(--lime);font-size:calc(73.9 * var(--u));line-height:1;font-weight:400}}
-.stat span{{display:block;font-size:calc(18.1 * var(--u));line-height:1;margin-top:calc(5 * var(--u));letter-spacing:.01em}}
+.stat b{{display:flex;justify-content:center;height:1em;color:var(--lime);font-size:calc(73.9 * var(--u));line-height:1;font-weight:400}}
+.dg{{display:block;height:1em;overflow:hidden}}
+.dg i{{display:block;font-style:normal;will-change:transform}}
+.dg i span{{display:block;height:1em}}
+.stat>span{{display:block;font-size:calc(18.1 * var(--u));line-height:1;margin-top:calc(5 * var(--u));letter-spacing:.01em}}
 .stores{{position:relative}}.a.stores{{position:absolute}}
 .stores img{{width:100%;height:auto}}
 .stores a{{position:absolute;top:0;bottom:0}}
@@ -201,7 +207,7 @@ nav.tapes a.on,nav.tapes a:hover{{background-image:url(img/tape-pink.png)}}
 #partners{{z-index:3}}
 .ka{{font-family:Karla,Helvetica,Arial,sans-serif;font-size:calc(28 * var(--u));line-height:calc(33.6 * var(--u))}}
 </style>
-<section id="partners" class="lime" aria-labelledby="h-partners">
+<section id="partners" class="lime cliptop" aria-labelledby="h-partners">
  <img class="e L flip" {a(-294.8, -76.9, 1228.5)} src="anim/dino.webp" alt="Animated green dinosaur in sunglasses breathing fire" width="1024" height="1024">
  <div class="fr">
   <h2 id="h-partners" class="a nw an fs" {a(928.1, anton_top(160.2, 73), fs=73)}>PARTNERS</h2>
@@ -218,6 +224,7 @@ nav.tapes a.on,nav.tapes a:hover{{background-image:url(img/tape-pink.png)}}
 #rmeta{{font-size:calc(34.6 * var(--u));line-height:1;white-space:nowrap}}
 .body u{{text-decoration:underline;text-underline-offset:calc(5 * var(--u));text-decoration-thickness:calc(1.5 * var(--u))}}
 .chips{{display:flex}}
+.chips button:not([aria-pressed=true]){{background-image:linear-gradient(#0000,#0000),url(img/tape-black.png);filter:brightness(1.9)}}
 .chips button{{height:calc(41 * var(--u));width:calc(var(--cw) * var(--u));margin-right:calc(var(--cg) * var(--u));padding:calc(4 * var(--u)) 0 0;border:0;background:url(img/tape-black.png) center/100% 100% no-repeat;color:#fff;font:400 calc(34.6 * var(--u))/1 'Merchant Copy',monospace;cursor:pointer;white-space:nowrap}}
 .chips button[aria-pressed=true]{{background-image:url(img/tape-lime.png);color:#000}}
 .chips button:hover{{color:var(--lime)}}.chips button[aria-pressed=true]:hover{{color:#000}}
@@ -225,14 +232,14 @@ nav.tapes a.on,nav.tapes a:hover{{background-image:url(img/tape-pink.png)}}
 .flow:focus-visible{{outline:2px dashed var(--lime);outline-offset:-4px}}
 .cv{{position:absolute;left:0;top:calc(273.5 * var(--u));width:calc(348 * var(--u));height:calc(348 * var(--u));border:0;padding:0;background:#222 center/cover no-repeat;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .35s;display:grid;place-items:center;color:#fff;font:400 calc(90 * var(--u)) Anton,sans-serif;cursor:pointer}}
 .cv.disc{{background-size:88%;background-color:#111}}
-.panel{{background:#141414;height:calc(774.5 * var(--u))}}
+.panel{{height:calc(774.5 * var(--u))}}
 .panel button{{position:absolute;left:calc(31.5 * var(--u));width:calc(48 * var(--u));height:calc(48 * var(--u));border-radius:50%;border:calc(2 * var(--u)) solid #fff;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}}
 .panel button svg{{width:calc(14 * var(--u))}}
 .panel button:hover{{border-color:var(--lime);color:var(--lime)}}
 .trk{{position:absolute;left:calc(52.5 * var(--u));top:calc(90.5 * var(--u));width:calc(6.5 * var(--u));height:calc(574 * var(--u));background:#efefef;border-radius:99px;cursor:pointer}}
 .trk::before{{content:"";position:absolute;inset:calc(-6 * var(--u)) calc(-10 * var(--u))}}
-.fill{{position:absolute;left:0;top:0;width:100%;background:#e9414b;border-radius:99px}}
-.knob{{position:absolute;left:50%;width:calc(15.5 * var(--u));height:calc(15.5 * var(--u));margin:calc(-7.75 * var(--u)) 0 0 calc(-7.75 * var(--u));border-radius:50%;background:#e9414b}}
+.fill{{position:absolute;left:0;top:0;width:100%;background:var(--lime);border-radius:99px}}
+.knob{{position:absolute;left:50%;width:calc(15.5 * var(--u));height:calc(15.5 * var(--u));margin:calc(-7.75 * var(--u)) 0 0 calc(-7.75 * var(--u));border-radius:50%;background:var(--lime)}}
 .strip a{{position:absolute;top:0;bottom:0}}
 </style>
 <section id="releases" class="dark" aria-labelledby="h-rel">
@@ -273,7 +280,7 @@ nav.tapes a.on,nav.tapes a:hover{{background-image:url(img/tape-pink.png)}}
 <!-- 6 · XTRA FUN -->
 <style>
 #studio{{z-index:6}}
-.thumb{{background:#2e2a2b;height:calc(226.5 * var(--u))}}
+.thumb{{background:#191919;height:calc(226.5 * var(--u))}}
 .playroom{{display:grid;place-items:center;width:calc(312 * var(--u));height:calc(41 * var(--u));background:url(img/btn-playroom.png) center/100% 100% no-repeat;color:#000;text-decoration:none;font-size:calc(34.6 * var(--u));line-height:1;padding-top:calc(4 * var(--u))}}
 .playroom:hover{{filter:brightness(1.08)}}
 .spin{{display:flex;align-items:center;gap:calc(16 * var(--u));background:none;border:0;padding:0;color:var(--lime);font:400 calc(63.4 * var(--u))/1 'Merchant Copy',monospace;cursor:pointer}}
@@ -308,7 +315,8 @@ footer ul a:hover,.mail:hover{{color:var(--lime)}}
 .icons a{{display:block;width:calc(34 * var(--u));height:calc(34 * var(--u))}}
 .icons img{{width:100%;height:100%}}
 .icons a:hover{{opacity:.7}}
-footer .giant{{color:var(--lime);z-index:2}}
+footer .giant{{color:var(--lime)}}
+footer .e{{z-index:3}}
 </style>
 <footer id="more" class="dark cliptop" style="position:relative">
  <img class="e R flip" {a(-141.4, -113.6, 828.9)} src="anim/cat.webp" alt="Animated blue cat twirling an umbrella and holding a teddy bear" width="1024" height="1024">
@@ -327,7 +335,7 @@ footer .giant{{color:var(--lime);z-index:2}}
 </footer>
 </div>
 '''
-html += '\n<script>\n{\nconst $=s=>document.querySelector(s);\nconst R=__DATA__;\nconst esc=s=>String(s).replace(/[&<>"\']/g,c=>({\'&\':\'&amp;\',\'<\':\'&lt;\',\'>\':\'&gt;\',\'"\':\'&quot;\',"\'":\'&#39;\'}[c]));\nconst q=s=>encodeURIComponent(\'Jambutek \'+s);\nconst STORES=[[\'Beatport\',r=>\'https://www.beatport.com/search?q=\'+q(r.t)],[\'Bandcamp\',r=>\'https://bandcamp.com/search?q=\'+q(r.t)],[\'Spotify\',r=>\'https://open.spotify.com/search/\'+q(r.t)],[\'Apple Music\',r=>\'https://music.apple.com/us/search?term=\'+q(r.t)],[\'SoundCloud\',r=>\'https://soundcloud.com/search?q=\'+q(r.t)]];\nconst SPOTS=[[0,15.4],[21.6,16.9],[44.4,13.1],[63.5,11],[80.8,19.2]];\nconst groups=[[\'All\',R],[\'EPs\',R.filter(r=>r.k===\'ep\')],[\'Compilations\',R.filter(r=>r.k===\'va\')],[\'Vinyl\',R.filter(r=>r.k===\'wax\')],[\'Mixes\',R.filter(r=>r.k===\'mix\')]];\nconst flow=$(\'#flow\'),trk=$(\'#trk\');\nlet list=R,cur=R.findIndex(r=>r.cat===\'JBTK035\'),els=[];\nconst cols=[\'#e9414b\',\'#3d6db5\',\'#3fbfa6\'];\nfunction build(){\n  flow.innerHTML=list.map((r,i)=>`<button class="cv${r.disc?\' disc\':\'\'}" data-i="${i}" role="option" aria-label="${esc(r.cat+\' \'+r.t)}" style="${r.img?`background-image:url(img/${r.img})`:`background:${cols[i%3]}`}">${r.num?esc(r.num):\'\'}</button>`).join(\'\');\n  els=[...flow.children];trk.setAttribute(\'aria-valuemax\',list.length);lay();\n}\nfunction lay(){\n  const u=flow.clientWidth/349,H=flow.clientHeight,S=348*u,top=(H-S)/2;\n  els.forEach((el,i)=>{const d=i-cur,a=Math.abs(d),g=Math.sign(d);\n    el.style.top=top+\'px\';\n    el.style.transform=d===0?\'none\':`translateY(${g*(246+a*92)*u}px) translateZ(${(-60-a*10)*u}px) rotateX(${-g*48}deg)`;\n    el.style.filter=d===0?\'none\':`grayscale(1) brightness(${Math.max(.5,.95-a*.06)})`;\n    el.style.opacity=a>6?0:1;el.style.zIndex=100-a;el.setAttribute(\'aria-selected\',d===0);el.tabIndex=-1;});\n  const r=list[cur];\n  $(\'#rtitle\').textContent=(r.a?r.a+\' - \':\'\')+(r.k===\'mix\'?r.cat:r.t);\n  $(\'#rtitle\').style.textTransform=\'uppercase\';\n  $(\'#rmeta\').textContent=[r.y,r.k===\'mix\'?\'MIX\':r.cat].filter(Boolean).join(\' / \');\n  $(\'#buy\').querySelectorAll(\'a\').forEach(x=>x.remove());\n  STORES.forEach(([n,f],k)=>{const x=document.createElement(\'a\');x.href=f(r);x.target=\'_blank\';x.rel=\'noopener\';x.setAttribute(\'aria-label\',n+\': search for \'+r.t);x.style.left=SPOTS[k][0]+\'%\';x.style.width=SPOTS[k][1]+\'%\';$(\'#buy\').appendChild(x)});\n  const p=list.length>1?cur/(list.length-1):0;\n  $(\'#fill\').style.height=(p*100)+\'%\';$(\'#knob\').style.top=(p*100)+\'%\';\n  trk.setAttribute(\'aria-valuenow\',cur+1);trk.setAttribute(\'aria-valuetext\',r.cat+\' \'+r.t);\n}\nconst go=n=>{n=Math.max(0,Math.min(list.length-1,n));if(n!==cur){cur=n;lay()}};\nconst CW=[[102,14],[102,14],[218,15],[130,9],[130,0]];\n$(\'#chips\').innerHTML=groups.map(([n,l],k)=>`<button data-k="${k}" aria-pressed="${k===0}" style="--cw:${CW[k][0]};--cg:${CW[k][1]}">${n} ${l.length}</button>`).join(\'\');\n$(\'#chips\').onclick=e=>{const b=e.target.closest(\'button\');if(!b)return;const g=groups[+b.dataset.k];list=g[1];cur=0;for(const x of $(\'#chips\').children)x.setAttribute(\'aria-pressed\',x===b);build()};\nlet acc=0;flow.addEventListener(\'wheel\',e=>{e.preventDefault();acc+=e.deltaY;if(Math.abs(acc)>45){go(cur+Math.sign(acc));acc=0}},{passive:false});\nlet py=null,moved=false;\nflow.addEventListener(\'pointerdown\',e=>{py=e.clientY;moved=false;flow.setPointerCapture(e.pointerId)});\nflow.addEventListener(\'pointermove\',e=>{if(py===null)return;const dy=e.clientY-py;if(Math.abs(dy)>34){go(cur+(dy<0?1:-1));py=e.clientY;moved=true}});\nflow.addEventListener(\'pointerup\',e=>{const was=py!==null;py=null;if(!moved&&was){const b=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.classList&&x.classList.contains(\'cv\'));if(b)go(+b.dataset.i)}});\nflow.onkeydown=e=>{if(e.key===\'ArrowDown\'||e.key===\'ArrowRight\'){go(cur+1);e.preventDefault()}else if(e.key===\'ArrowUp\'||e.key===\'ArrowLeft\'){go(cur-1);e.preventDefault()}};\ntrk.onkeydown=flow.onkeydown;\n$(\'#fup\').onclick=()=>go(cur-1);$(\'#fdn\').onclick=()=>go(cur+1);\nconst fromY=y=>{const b=trk.getBoundingClientRect();go(Math.round(Math.max(0,Math.min(1,(y-b.top)/b.height))*(list.length-1)))};\nlet dragT=false;trk.addEventListener(\'pointerdown\',e=>{dragT=true;trk.setPointerCapture(e.pointerId);fromY(e.clientY)});\ntrk.addEventListener(\'pointermove\',e=>{if(dragT)fromY(e.clientY)});trk.addEventListener(\'pointerup\',()=>dragT=false);\nconst ro=new ResizeObserver(()=>lay());ro.observe(flow);\nbuild();\n\n/* the lever, pulled from outside the machine */\n$(\'#spin\').onclick=()=>{const f=$(\'#slots\');try{f.contentWindow.postMessage(\'jambutek-spin\',\'*\')}catch(e){}};\n\n/* nav: the section you\'re in gets the pink tape */\nconst map={top:\'about\',about:\'about\',partners:\'about\',releases:\'releases\',artists:\'artists\',studio:\'studio\'};\nconst navs=[...document.querySelectorAll(\'nav.tapes a\')];\nconst io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const id=map[en.target.id];navs.forEach(a=>a.classList.toggle(\'on\',a.getAttribute(\'href\')===\'#\'+id))}},{rootMargin:\'-45% 0px -45% 0px\'});\ndocument.querySelectorAll(\'section\').forEach(s=>io.observe(s));\n}\n</script>\n</body>\n</html>\n'.replace('__DATA__', json.dumps(rels))
+html += open('/home/claude/site2/app.tpl.js').read().replace('__DATA__', json.dumps(rels))
 open('/home/claude/site2/index.html', 'w').write(html)
 open('/home/claude/site2/data.json', 'w').write(json.dumps(rels))
 print('ok', slot)
