@@ -244,7 +244,7 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
 <style>
 
 .plogos{{position:relative;aspect-ratio:{_pj["ar"]}}}
-section .a.plogos{{max-width:420px}}
+@media not ((min-width:900px) and (min-aspect-ratio:1/1)){{section .a.plogos{{max-width:420px}}}}
 .plogos img{{position:absolute;height:auto;max-width:none;transition:transform .3s cubic-bezier(.3,1.9,.5,1);transform-origin:50% 60%}}
 .plogos img:hover{{transform:scale(1.1) rotate(var(--r))}}
 .logo img{{transform-origin:50% 85%}}
