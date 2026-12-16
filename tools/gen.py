@@ -281,11 +281,8 @@ section .a.plogos{{max-width:420px}}
 .fill{{position:absolute;left:0;top:0;width:100%;background:var(--lime);border-radius:99px}}
 .knob{{position:absolute;left:50%;width:calc(15.5 * var(--u));height:calc(15.5 * var(--u));margin:calc(-7.75 * var(--u)) 0 0 calc(-7.75 * var(--u));border-radius:50%;background:var(--lime)}}
 .strip a{{position:absolute;top:0;bottom:0}}
-.mixbuy{{display:flex;align-items:center;gap:calc(22 * var(--u));font-size:calc(30 * var(--u));line-height:1.2;color:#fff;white-space:nowrap}}
-.mixbuy[hidden],#buy[hidden]{{display:none!important}}
-.mixbuy span{{opacity:.55;font-size:.6em}}
-.mixbuy a{{color:#fff;text-decoration:underline;text-decoration-thickness:calc(2 * var(--u));text-underline-offset:calc(5 * var(--u));transition:color .15s,transform .25s cubic-bezier(.3,1.9,.5,1);display:inline-block}}
-.mixbuy a:hover,.mixbuy a:focus-visible{{color:var(--lime);transform:rotate(-2deg) scale(1.05)}}
+#mixbuy[hidden],#buy[hidden]{{display:none!important}}
+@media not ((min-width:900px) and (min-aspect-ratio:1/1)){{#releases #mixbuy.a.strip{{max-width:132px}}}}
 </style>
 <section id="releases" class="dark" aria-labelledby="h-rel">
  <div class="fr">
@@ -296,7 +293,7 @@ section .a.plogos{{max-width:420px}}
   <div class="a mc" id="rmeta" {a(70.3, mc_top(590.6, 34.6))}></div>
   <div class="a nw mc small lab" {a(70.5, mc_top(645.4, 22))}>LISTEN/BUY</div>
   <div class="a stores strip" id="buy" {a(70, 664, 619)}><img src="img/stores-5.png" alt="Beatport, Bandcamp, Spotify, Apple Music, SoundCloud"></div>
-  <div class="a an mixbuy" id="mixbuy" {a(70, 664, 619)} hidden><span>LISTEN ON</span><a id="mxsc" target="_blank" rel="noopener">SOUNDCLOUD</a><a id="mxmc" target="_blank" rel="noopener">MIXCLOUD</a></div>
+  <div class="a stores strip" id="mixbuy" {a(70, 664, 194.7)} hidden><img src="img/stores-mix.png" alt="SoundCloud, Mixcloud"><a id="mxsc" target="_blank" rel="noopener" style="left:0;width:61.3%"></a><a id="mxmc" target="_blank" rel="noopener" style="left:78.8%;width:21.2%"></a></div>
   <div class="a nw mc small lab" {a(70.5, mc_top(747, 22))}>SORT</div>
   <div class="a chips" id="chips" {a(70, 764)} role="group" aria-label="Sort releases"></div>
   <div class="a flow" id="flow" {a(907, 0, 349)} tabindex="0" role="listbox" aria-label="Back catalogue. Scroll, drag or use the up and down arrow keys."></div>
