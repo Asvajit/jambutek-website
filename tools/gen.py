@@ -59,6 +59,8 @@ chev = lambda d: f'<svg class="chev" viewBox="0 0 40 24" aria-hidden="true"><pat
 up, down = chev('M4 21 L20 5 L36 21'), chev('M4 3 L20 19 L36 3')
 right = '<svg class="chev r" viewBox="0 0 24 40" aria-hidden="true"><path d="M4 4 L20 20 L4 36" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/></svg>'
 
+_pj = json.load(open('/home/claude/site2/partners.json'))
+PL = ''.join(f'<img role="listitem" src="img/{x["f"]}" alt="{esc(x["alt"])}" style="left:{x["l"]}%;top:{x["t"]}%;width:{x["w"]}%;--r:{(-3,2.5)[i%2]}deg">' for i, x in enumerate(_pj['items']))
 html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -205,6 +207,13 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
 <!-- 3 · PARTNERS -->
 <style>
 #partners{{z-index:3}}
+.plogos{{position:relative;aspect-ratio:1535/1609}}
+section .a.plogos{{max-width:420px}}
+.plogos img{{position:absolute;height:auto;max-width:none;transition:transform .3s cubic-bezier(.3,1.9,.5,1);transform-origin:50% 60%}}
+.plogos img:hover{{transform:scale(1.1) rotate(var(--r))}}
+.logo img{{transform-origin:50% 85%}}
+.logo:hover img,.logo:focus-visible img{{animation:wig .6s ease-in-out}}
+@keyframes wig{{0%,100%{{transform:rotate(0)}}20%{{transform:rotate(-14deg)}}45%{{transform:rotate(11deg)}}70%{{transform:rotate(-6deg)}}88%{{transform:rotate(3deg)}}}}
 .ka{{font-family:Karla,Helvetica,Arial,sans-serif;font-size:calc(28 * var(--u));line-height:calc(33.6 * var(--u))}}
 </style>
 <section id="partners" class="lime cliptop" aria-labelledby="h-partners">
@@ -212,7 +221,7 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
  <div class="fr">
   <h2 id="h-partners" class="a nw an fs" {a(928.1, anton_top(160.2, 73), fs=73)}>PARTNERS</h2>
   <p class="a ka" {a(927.7, ka_top(223.1, 28, 33.6), 430)}>We work with a number of like-minded organizations on events, outreach programmes, label showcases and more.</p>
-  <img class="a" {a(929.75, 397.75, 383.75)} src="img/partners.png" alt="Partners: FOLD, Goethe-Institut, Memoria, Dots, Peel Experiences, Sick Leave, Bread Modular, Pheek Mix and Mastering, Distilled'n">
+  <div class="a plogos" {a(929.75, 397.75, 383.75)} role="list" aria-label="Partners">{PL}</div>
  </div>
 </section>
 
