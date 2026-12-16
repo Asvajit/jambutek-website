@@ -129,7 +129,7 @@ p{{margin:0}}
   .chips{{flex-wrap:wrap;gap:8px}}
   #rtitle{{white-space:normal}}
   .roster{{font-size:12px;line-height:18px;white-space:normal}}
-  .thumb{{display:none!important}}
+  section .a.thumb{{display:inline-block;position:relative;width:calc(50% - 10px);height:auto;aspect-ratio:287.5/226.5;margin:0 4px 16px 0;vertical-align:top}}
   .spin{{margin-top:8px}}
   #slots{{width:100%;aspect-ratio:1265/1537;height:auto;max-width:520px;margin:0 auto}}
   footer .icons{{margin-bottom:24px}}
@@ -296,6 +296,12 @@ section .a.plogos{{max-width:420px}}
 <style>
 #studio{{z-index:6}}
 .thumb{{background:#191919;height:calc(226.5 * var(--u))}}
+.thumb{{overflow:hidden}}
+.thumb img{{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;animation:tf 12s infinite}}
+.thumb img:first-child{{opacity:1}}
+.thumb img:nth-child(2){{animation-delay:4s}}.thumb img:nth-child(3){{animation-delay:8s}}
+.thumb+.thumb img{{animation-duration:12s}}.thumb+.thumb img:nth-child(1){{animation-delay:2s}}.thumb+.thumb img:nth-child(2){{animation-delay:6s}}.thumb+.thumb img:nth-child(3){{animation-delay:10s}}
+@keyframes tf{{0%{{opacity:0}}6%{{opacity:1}}33%{{opacity:1}}40%{{opacity:0}}100%{{opacity:0}}}}
 .playroom{{display:grid;place-items:center;width:calc(312 * var(--u));height:calc(41 * var(--u));background:url(img/btn-playroom.png) center/100% 100% no-repeat;color:#000;text-decoration:none;font-size:calc(34.6 * var(--u));line-height:1;padding-top:calc(4 * var(--u))}}
 .playroom:hover{{filter:brightness(1.08)}}
 .spin{{display:flex;align-items:center;gap:calc(16 * var(--u));background:none;border:0;padding:0;color:var(--lime);font:400 calc(63.4 * var(--u))/1 'Merchant Copy',monospace;cursor:pointer}}
@@ -308,8 +314,8 @@ section .a.plogos{{max-width:420px}}
   <h2 id="h-fun" class="a nw an fs lab" {a(73.7, anton_top(162.6, 73.17), fs=73.17)}>XTRA FUN</h2>
   <p class="a body" {a(72, ar_top(220.9, 28.13, 37.5), 668)}>From the first digital EPs to sold-out vinyl, the Jambutek back catalogue maps a decade of Sri Lanka’s electronic underground. Each release brings together producers from the island and around the world, with a one-of-a-kind cover by artist.</p>
   <div class="a nw mc small lab" {a(72.5, mc_top(464.5, 22))}>BROWSER BASED EXPERIENCE</div>
-  <div class="a thumb" {a(72, 485.5, 287.5)} aria-hidden="true"></div>
-  <div class="a thumb" {a(378, 485.5, 288)} aria-hidden="true"></div>
+  <div class="a thumb" {a(72, 485.5, 287.5)}><img src="img/play-slot.jpg" alt="The Playroom: the Jambutek slot machine in a dark arcade"><img src="img/play-arcade.jpg" alt="Dino Run and Insta Kill arcade cabinets" loading="lazy"><img src="img/play-decks.jpg" alt="DJ decks under a neon jambu sign" loading="lazy"></div>
+  <div class="a thumb" {a(378, 485.5, 288)}><img src="img/play-booth.jpg" alt="The light booth with lasers over a lit dance floor"><img src="img/play-pinball.jpg" alt="Pinball and whack-a-mole machines in the fog" loading="lazy"><img src="img/play-floor.jpg" alt="The dance floor lit pink, teal and blue" loading="lazy"></div>
   <a class="a playroom mc" {a(72, 750)} href="#playroom">CHECK OUT THE PLAYROOM</a>
   <button class="a spin nw" id="spin" {a(405, mc_top(787, 63.4))}>OR JUST SPIN {right}</button>
   <iframe class="a" id="slots" {a(slot['x'], slot['y'], slot['w'], extra=f"height:calc({slot['h']} * var(--u))")} src="slots.html?embed" title="Jambutek slot machine: pull the lever to spin" loading="lazy" allow="autoplay"></iframe>
