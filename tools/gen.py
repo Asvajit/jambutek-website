@@ -243,7 +243,7 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
 <!-- 3 · PARTNERS -->
 <style>
 
-.plogos{{position:relative;aspect-ratio:1535/1609}}
+.plogos{{position:relative;aspect-ratio:{_pj["ar"]}}}
 section .a.plogos{{max-width:420px}}
 .plogos img{{position:absolute;height:auto;max-width:none;transition:transform .3s cubic-bezier(.3,1.9,.5,1);transform-origin:50% 60%}}
 .plogos img:hover{{transform:scale(1.1) rotate(var(--r))}}
@@ -256,8 +256,7 @@ section .a.plogos{{max-width:420px}}
  <div class="e L flip ch" {a(-294.8, -76.9, 1228.5, extra="--cb:251.6;")}><img crossorigin="anonymous" src="anim/dino.webp" alt="Animated green dinosaur in sunglasses breathing fire" width="1024" height="1024"><i class="dz" style="--m:url(anim/dino.webp)"></i></div>
  <div class="fr">
   <h2 id="h-partners" class="a nw an fs" {a(928.1, anton_top(160.2, 73), fs=73)}>PARTNERS</h2>
-  <p class="a ka" {a(927.7, ka_top(223.1, 28, 33.6), 430)}>We work with a number of like-minded organizations on events, outreach programmes, label showcases and more.</p>
-  <div class="a plogos" {a(929.75, 397.75, 383.75)} role="list" aria-label="Partners">{PL}</div>
+  <div class="a plogos" {a(_pj["x"], _pj["y"], _pj["w"])} role="list" aria-label="Partners">{PL}</div>
  </div>
 </section>
 
