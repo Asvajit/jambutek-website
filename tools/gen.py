@@ -20,27 +20,32 @@ GIANT = 367.0
 F = 0.51648; SX, SY = 808.52, 98.26; PADS = 90
 slot = dict(x=round(SX - PADS * F, 2), y=round(SY - PADS * F, 2), w=round((1085 + 2 * PADS) * F, 2), h=round((1357 + 2 * PADS) * F, 2))
 
-titles = ['Restless EP', "Freak Em' Up", 'Kimono EP', 'Hidden Worlds EP', 'El Deshielo EP', 'Do You Copy EP',
-          'Undivided EP', 'Break By Break EP', 'Gunda EP', 'Vigilant EP', 'Hide & Seek EP', 'Uii EP', 'Therapy EP',
-          'Constellation', 'Entomologia EP', 'Flute Soup EP', "Nothin' But Misery EP", 'Paprika + Bits EP',
-          'Puppy Desserts EP', 'Kolabeets EP', 'Unit EP', 'Gloomy EP', 'Ophelia EP', 'Noodle Diaries EP', 'Crane EP',
-          'Ghost Robot Machine', 'UFO Coming EP', 'Page 46 EP', 'Vacuum EP']
-blue = [f'c{i:02d}' for i in range(1, 10)] + ['r1']
-red = [f'c{i:02d}' for i in range(10, 19)]
-teal = [f'c{i:02d}' for i in range(19, 28)] + ['r2']
-pool = []
-for i in range(10):
-    for g in (red, blue, teal):
-        if i < len(g): pool.append(g[i])
-pool = [c for c in pool if c != 'c16']
-rels = []
-for i, t in enumerate(titles):
-    cat = f'JBTK0{41 - i}'
-    img = 'c16' if cat == 'JBTK035' else pool.pop(0)
-    r = dict(k='ep', cat=cat, t=t, img=img + '.jpg')
-    if cat == 'JBTK035': r.update(a='Pawas', y='2018')
-    rels.append(r)
-rels += [dict(k='va', cat='VA', t='VA compilation', img='va1.jpg'), dict(k='va', cat='VA', t='VA compilation', img='va2.jpg')]
+# Catalogue from the label's Beatport page (title, artists, date, cover). Catalogue numbers run in
+# release order with compilations outside the JBTK series; 013-041 and 058 are confirmed, the rest inferred.
+BC = {'Yukita EP': 'yukita-ep', 'Nen EP': 'nen-ep', 'Echo Jelly EP': 'echo-jelly-ep',
+      'Crossed Grooves EP': 'crossed-grooves-ep', 'Planche à Roulette': 'planche-roulette',
+      'Breaks Can Break Your Heart': 'breaks-can-break-your-heart-ep', 'Collections Vol. IV': 'collections-vol-iv',
+      'Filters EP': 'filters-ep', 'Suquet EP': 'suquet-ep', 'Berliner EP': 'berliner-ep', 'Cheap Chanclas EP': 'cheap-chanclas-ep',
+      'Bubble Gum EP': 'bubble-gum-ep', 'Euphorbia EP': 'euphorbia-ep', 'Scarab EP': 'scarab-ep', 'Note To Myself': 'note-to-myself',
+      'Collections Vol. I': 'collections-vol-i', 'La Questio EP': 'la-questio', 'Porto EP': 'porto', 'Restless EP': 'restless',
+      "Freak Em' Up EP": 'freak-em-up', 'Hidden Worlds EP': 'hidden-worlds', 'El Deshielo EP': 'el-deshielo',
+      'Do You Copy EP': 'do-you-copy', 'Rework Vol. 1': 'rework-vol-i', 'Undivided EP': 'undivided', 'Break By Break EP': 'break-by-break',
+      'Juicy Bits Vol. 1': 'juicy-bits-vol-i', 'Uii EP': 'uii', 'Constellation': 'constellation', 'Kolabeets EP': 'kolabeets',
+      'Crane EP [Remaster]': 'crane-remastered'}
+_bp = [l.rstrip('\n').split('|') for l in open('/home/claude/site2/tools_data/beatport.txt', encoding='utf-8')]
+rels = []; covers = []; _n = 0
+for slug, title, artists, date, img in _bp[::-1]:
+    bid = slug.split('/')[1]
+    r = dict(t=title, y=date[:4], img=f'covers/{bid}.jpg', rimg=f'https://geo-media.beatport.com/image_size/500x500/{img}.jpg',
+             bp=f'https://www.beatport.com/release/{slug}')
+    if artists == 'VA': r.update(k='va', cat='VA', a='Various Artists')
+    else:
+        _n += 1; r.update(k='ep', cat=f'JBTK{_n:03d}', a=artists)
+    if title in BC: r['bc'] = f'https://jambutek.bandcamp.com/album/{BC[title]}'
+    if title == 'Kimono EP': r['bc'] = 'https://myr-uk.bandcamp.com/album/kimono'
+    rels.append(r); covers.append(dict(id=bid, url=r['rimg']))
+rels = rels[::-1]
+json.dump(covers, open('/home/claude/site2/covers.json', 'w'))
 rels += [dict(k='wax', cat='JMBWX002', t='JambuWax 002', a='Prodot, Mehlor, Mbius', y='2021', img='wax2a.webp', disc=1),
          dict(k='wax', cat='JMBWX001', t='JambuWax 001', a='AWSI, Prodot, Asvajit', y='2019', img='wax1a.webp', disc=1)]
 rels += [dict(k='mix', cat='Jambucast 54', t='Jambucast 54', a='Skiba', img='jc54.jpg'),
