@@ -667,6 +667,7 @@ function confetti(n, keepMs){
   if (!confettiRunning){ confettiRunning = true; requestAnimationFrame(fall); }
 }
 function fall(now){
+  now = performance.now();
   var H = innerHeight, W = innerWidth, alive = 0;
   if (now > confettiUntil + 7000){
     bits.length = 0; confettiRunning = false; ctx.clearRect(0, 0, W, H); return;
@@ -710,6 +711,7 @@ function startChase(ms){
   if (!chaseRaf) chaseRaf = requestAnimationFrame(chaseStep);
 }
 function chaseStep(now){
+  now = performance.now();
   if (now > chaseUntil){
     sqEls.forEach(function(e){ e.style.opacity = '0'; });
     chaseRaf = null; return;
@@ -838,6 +840,7 @@ function spinReel(r, target, rampMs, holdMs){
     r.strip.classList.add('blur');
 
     function cruise(now){
+      now = performance.now();
       var t = now - t0;
       if (t < rampMs + holdMs){
         var d = t < rampMs ? SPEED * t * t / (2 * rampMs)
@@ -847,10 +850,12 @@ function spinReel(r, target, rampMs, holdMs){
       } else settle(now);
     }
     function settle(now){
+      now = performance.now();
       var from = r.y % CYCLE, want = target * CELL;
       var dist = ((want - from) % CYCLE + CYCLE) % CYCLE + CYCLE;   // always one extra turn
       var s0 = now, DUR = reduce ? 200 : 460;
       (function step(t){
+        t = performance.now();
         var k = Math.min(1, (t - s0) / DUR);
         r.y = from + dist * (reduce ? k : easeOutBack(k));
         draw(r);
