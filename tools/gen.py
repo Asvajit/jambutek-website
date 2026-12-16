@@ -51,11 +51,11 @@ rels += [dict(k='wax', cat='JMBWX002', t='JambuWax 002', a='Prodot, Mehlor, Mbiu
 # Jambucasts and other label mixes from the label's SoundCloud (number, artist, track slug, date, artwork).
 _mx = []
 # Mixcloud: direct links for the shows read from the label's profile page; the rest open the profile.
-MC = {n: f'https://www.mixcloud.com/Jambutek/{sl}/' for n, sl in [('054', 'jambucast054-skiba'), ('053', 'jambucast053-abrantes'),
+MCL = {n: f'https://www.mixcloud.com/Jambutek/{sl}/' for n, sl in [('054', 'jambucast054-skiba'), ('053', 'jambucast053-abrantes'),
       ('052', 'jambucast052-nigel-perera'), ('051', 'jambucast051-cue-matic'), ('050', 'jambucast050-abrantes'), ('049', 'jambucast049-diego-lagos'),
       ('048', 'jambucast048-jamer'), ('047', 'jambucast047-jampikid'), ('046', 'jambucast046-amjad-buhary'), ('045', 'jambucast045-cue-matic')]}
 for n, who, slug, date, art in [l.rstrip('\n').split('|') for l in open('/home/claude/site2/tools_data/jambucasts.txt', encoding='utf-8')]:
-    _mx.append((date, 'jc' + n, 'Jambucast ' + n, who, slug, art, MC.get(n, 'https://www.mixcloud.com/Jambutek/')))
+    _mx.append((date, 'jc' + n, 'Jambucast ' + n, who, slug, art, MCL.get(n, 'https://www.mixcloud.com/Jambutek/')))
 _mx += [('2026-05-14', 'mx-sickleave', 'Sick Leave x Jambutek', 'Nigel Perera + Asvajit', 'nigel-perera-asvajit-sick', 'artworks-yUKjznpq01Onz9bs-LazZkw-t500x500.png', ''),
         ('2018-07-20', 'mx-berlin-pawas', 'Berlin Showcase', 'Pawas + Low Volume', 'berlin-showcase-pawas', 'artworks-000376954680-hjkwfm-t500x500.jpg', ''),
         ('2018-07-18', 'mx-berlin-asvajit', 'Berlin Showcase', 'Asvajit + Nigel Perera', 'berlin-showcase-asvajit-nigel-perera', 'artworks-000375600711-7wfyj3-t500x500.jpg', '')]
