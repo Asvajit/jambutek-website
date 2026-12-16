@@ -21,7 +21,7 @@ F = 0.51648; SX, SY = 808.52, 98.26; PADS = 90
 slot = dict(x=round(SX - PADS * F, 2), y=round(SY - PADS * F, 2), w=round((1085 + 2 * PADS) * F, 2), h=round((1357 + 2 * PADS) * F, 2))
 
 # Catalogue from the label's Beatport page (title, artists, date, cover). Catalogue numbers run in
-# release order with compilations outside the JBTK series; 013-041 and 058 are confirmed, the rest inferred.
+# release order, compilations as JBTKVA001-006; 013-067 and the VA numbers match the label's SoundCloud, 001-012 are inferred.
 BC = {'Yukita EP': 'yukita-ep', 'Nen EP': 'nen-ep', 'Echo Jelly EP': 'echo-jelly-ep',
       'Crossed Grooves EP': 'crossed-grooves-ep', 'Planche à Roulette': 'planche-roulette',
       'Breaks Can Break Your Heart': 'breaks-can-break-your-heart-ep', 'Collections Vol. IV': 'collections-vol-iv',
@@ -33,12 +33,12 @@ BC = {'Yukita EP': 'yukita-ep', 'Nen EP': 'nen-ep', 'Echo Jelly EP': 'echo-jelly
       'Juicy Bits Vol. 1': 'juicy-bits-vol-i', 'Uii EP': 'uii', 'Constellation': 'constellation', 'Kolabeets EP': 'kolabeets',
       'Crane EP [Remaster]': 'crane-remastered'}
 _bp = [l.rstrip('\n').split('|') for l in open('/home/claude/site2/tools_data/beatport.txt', encoding='utf-8')]
-rels = []; covers = []; _n = 0
+rels = []; covers = []; _n = 0; _v = 0
 for slug, title, artists, date, img in _bp[::-1]:
     bid = slug.split('/')[1]
     r = dict(t=title, y=date[:4], img=f'covers/{bid}.jpg', rimg=f'https://geo-media.beatport.com/image_size/500x500/{img}.jpg',
              bp=f'https://www.beatport.com/release/{slug}')
-    if artists == 'VA': r.update(k='va', cat='VA', a='Various Artists')
+    if artists == 'VA': _v += 1; r.update(k='va', cat=f'JBTKVA{_v:03d}', a='Various Artists')
     else:
         _n += 1; r.update(k='ep', cat=f'JBTK{_n:03d}', a=artists)
     if title in BC: r['bc'] = f'https://jambutek.bandcamp.com/album/{BC[title]}'
@@ -48,12 +48,19 @@ rels = rels[::-1]
 json.dump(covers, open('/home/claude/site2/covers.json', 'w'))
 rels += [dict(k='wax', cat='JMBWX002', t='JambuWax 002', a='Prodot, Mehlor, Mbius', y='2021', img='wax2a.webp', disc=1),
          dict(k='wax', cat='JMBWX001', t='JambuWax 001', a='AWSI, Prodot, Asvajit', y='2019', img='wax1a.webp', disc=1)]
-# Jambucasts from the label's SoundCloud (number, artist, track slug, date, artwork).
+# Jambucasts and other label mixes from the label's SoundCloud (number, artist, track slug, date, artwork).
+_mx = []
 for n, who, slug, date, art in [l.rstrip('\n').split('|') for l in open('/home/claude/site2/tools_data/jambucasts.txt', encoding='utf-8')]:
-    rels.append(dict(k='mix', cat='Jambucast ' + n, t='Jambucast ' + n, a=who, y=date[:4], img=f'covers/jc{n}.jpg',
+    _mx.append((date, 'jc' + n, 'Jambucast ' + n, who, slug, art, 'Jambucast' + n))
+_mx += [('2026-05-14', 'mx-sickleave', 'Sick Leave x Jambutek', 'Nigel Perera + Asvajit', 'nigel-perera-asvajit-sick', 'artworks-yUKjznpq01Onz9bs-LazZkw-t500x500.png', 'Sick Leave x Jambutek'),
+        ('2018-07-20', 'mx-berlin-pawas', 'Berlin Showcase', 'Pawas + Low Volume', 'berlin-showcase-pawas', 'artworks-000376954680-hjkwfm-t500x500.jpg', 'Jambutek Berlin Showcase'),
+        ('2018-07-18', 'mx-berlin-asvajit', 'Berlin Showcase', 'Asvajit + Nigel Perera', 'berlin-showcase-asvajit-nigel-perera', 'artworks-000375600711-7wfyj3-t500x500.jpg', 'Jambutek Berlin Showcase')]
+from urllib.parse import quote as _q
+for date, cid, cat, who, slug, art, mcq in sorted(_mx, reverse=True):
+    rels.append(dict(k='mix', cat=cat, t=cat, a=who, y=date[:4], img=f'covers/{cid}.jpg',
                      rimg='https://i1.sndcdn.com/' + art, sc='https://soundcloud.com/jambutek/' + slug,
-                     mc='https://www.mixcloud.com/search/?q=' + 'Jambucast' + n + '&type=cloudcast'))
-    covers.append(dict(id='jc' + n, url='https://i1.sndcdn.com/' + art))
+                     mc='https://www.mixcloud.com/search/?q=' + _q(mcq) + '&type=cloudcast'))
+    covers.append(dict(id=cid, url='https://i1.sndcdn.com/' + art))
 json.dump(covers, open('/home/claude/site2/covers.json', 'w'))
 
 roster = """ABRANTES|Brazil;AFTAHRS|UK;AGUS GARCIA|Argentina;AGUSTIN BARBEI|Argentina;A-JAY|Sri Lanka;ALEXXO|Sri Lanka;APOTEOZ|UK;ARIS|Italy;ASVAJIT|Sri Lanka;AUDIO UNITS|India;AWSI|Argentina;SEBASTIAN ALBRECHT|Germany;BARBARA ALVAREZ|Mexico;BLIND MINDED|UK;BLURRY SLUR|India;BRUNO BERNADES|Brazil;CHRAM|Spain;CUE MATIC|Sri Lanka;CURIO|Sri Lanka;DENSO|Venezuela;DINELKA|Sri Lanka;DJ BRAVER|Argentina;DJ SHIYAM|Sri Lanka;FLIPPY|Sri Lanka;FLY DISTRICT|Colombia;FUNKYTINO|UK;GEVE|Sri Lanka;GUS BONANI|Argentina;HAMZA|India;HANGORA|France;HOSTOX|Romania;JAMER|Argentina;JAMES REID|UK;JAP|Canada;JO.AN JULIAN|Dominican Rep;JOSEPH V|Italy;JOTA|Argentina;KEN AOKI|Japan;KENDERS|USA;KEVIN ARGA|Argentina;KNATE KOTI|South Africa;LOW VOLUME|Germany;LUDOWICK|Barcelona;MADNESS BA|Portugal;MAX SIVKOV|Russia;MBIUS|Germany;MEHLOR|UK;MENIMAL|Maldives;TOM MEYER / MYR|UK;NIC DAVID|UK;NIGEL PERERA|Sri Lanka;NIKIZI|France;NIU|Mexico;OVERSHIFT|USA;PATRICK ZIGON|Germany;PAWAS|Germany;PHEEK|Canada;PRODOT|Argentina;RAMACOD|Portugal;RUPERT ELLIS|UK;S II P|Estonia;SOLEMN|Argentina;SWEETIE|Sri Lanka;TEX TURE|Portugal;VAN LUUP|Sri Lanka;WOOKA|France;ZAMBIANCKI|Italy"""
