@@ -69,23 +69,6 @@ if(roll){
   const so=new IntersectionObserver(es=>{for(const en of es){if(en.isIntersecting){setStats(false,false);void document.body.offsetWidth;setStats(true,true)}else setStats(false,false)}},{threshold:.9});
   const row=document.querySelector('.stat');if(row)so.observe(row);
 }else setStats(true,false);
-
-/* PARALLAX: start. The characters drift a little slower than the page. At rest in a centred
-   section the offset is zero, so the layout matches the design. To remove: delete this block
-   and the PARALLAX css lines (or open the site with ?noparallax to compare). */
-if(!/[?&]noparallax/.test(location.search)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const desk=matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)'),AMT=46;
-  const chars=[...document.querySelectorAll('.ch')].map(el=>({el,sec:el.closest('section,footer')}));
-  let tick=false;
-  const place=()=>{tick=false;const vh=innerHeight,u=Math.min(innerWidth/1440,vh/900);
-    for(const c of chars){
-      if(!desk.matches){c.el.style.removeProperty('--py');continue}
-      const r=c.sec.getBoundingClientRect(),d=Math.max(-1,Math.min(1,(r.top+r.height/2-vh/2)/vh));
-      c.el.style.setProperty('--py',(d*AMT*u).toFixed(1)+'px');}};
-  const ask=()=>{if(!tick){tick=true;requestAnimationFrame(place)}};
-  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);place();
-}
-/* PARALLAX: end */
 }
 </script>
 </body>
