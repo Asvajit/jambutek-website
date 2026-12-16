@@ -273,6 +273,7 @@ section .a.plogos{{max-width:420px}}
 .chips button[aria-pressed=true]::before{{background-image:url(img/tape-lime.png);filter:none}}
 .chips button:hover{{color:var(--lime)}}.chips button[aria-pressed=true]:hover{{color:#000}}
 .flow{{height:calc(900 * var(--u));perspective:calc(1300 * var(--u));outline:none;touch-action:none;cursor:grab;user-select:none}}
+.roo{{color:inherit;text-decoration:underline;text-underline-offset:.12em;transition:color .15s}}.roo:hover,.roo:focus-visible{{color:var(--lime)}}
 .flow:focus-visible{{outline:2px dashed var(--lime);outline-offset:-4px}}
 /* Fade the cover flow out at the top and bottom, like the roster. Delete this line to remove. */
 .flow{{-webkit-mask:linear-gradient(#0000,#000 15%,#000 85%,#0000);mask:linear-gradient(#0000,#000 15%,#000 85%,#0000)}}
@@ -294,7 +295,7 @@ section .a.plogos{{max-width:420px}}
 <section id="releases" class="dark" aria-labelledby="h-rel">
  <div class="fr">
   <h2 id="h-rel" class="a nw an fs lab" {a(70.7, anton_top(155.5, 73.17), fs=73.17)}>BACK CATALOGUE</h2>
-  <p class="a body" {a(69, ar_top(213.8, 28.13, 37.5), 511)}>From the first digital EPs to sold-out vinyl, the Jambutek back catalogue maps a decade of Sri Lanka’s electronic underground. Each release brings together producers from the island and around the world, with a one-of-a-kind cover by artist and illustrator, <u title="Ruwangi Amarasinghe">Roo</u>.</p>
+  <p class="a body" {a(69, ar_top(213.8, 28.13, 37.5), 511)}>From the first digital EPs to sold-out vinyl, the Jambutek back catalogue maps a decade of Sri Lanka’s electronic underground. Each release brings together producers from the island and around the world, with a one-of-a-kind cover by artist and illustrator, <a class="roo" href="https://www.behance.net/rooamarasinghe" target="_blank" rel="noopener" title="Ruwangi Amarasinghe on Behance">Roo</a>.</p>
   <div class="a nw mc small lab" {a(70.5, mc_top(520.5, 22))}>SELECTED</div>
   <div class="a an" id="rtitle" {a(70.5, anton_top(561.7, 34.6), 720)} aria-live="polite"></div>
   <div class="a mc" id="rmeta" {a(70.3, mc_top(590.6, 34.6))}></div>
