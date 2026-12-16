@@ -71,7 +71,7 @@ roster = """ABRANTES|Brazil;AFTAHRS|UK;AGUS GARCIA|Argentina;AGUSTIN BARBEI|Arge
 roster = [r.split('|') for r in roster.split(';')]
 col1, col2 = roster[:34], roster[34:]
 def esc(s): return s.replace('&', '&amp;').replace('<', '&lt;')
-def rows(col): return ''.join(f'<li><b>{esc(n)}</b> <span>{esc(c)}</span></li>' for n, c in col)
+def rows(col): return ''.join(f'<li><b>{esc(n)}</b><span>{esc(c)}</span></li>' for n, c in col)
 
 ICONS = [('instagram', 'Instagram'), ('facebook', 'Facebook'), ('discord', 'Discord'), ('bandcamp', 'Bandcamp'), ('beatport', 'Beatport'), ('soundcloud', 'SoundCloud')]
 chev = lambda d: f'<svg class="chev" viewBox="0 0 40 24" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="square"/></svg>'
@@ -156,7 +156,7 @@ p{{margin:0}}
   .panel{{display:none!important}}
   .chips{{flex-wrap:wrap;gap:8px}}
   #rtitle{{white-space:normal}}
-  .roster{{font-size:21px;line-height:24px;white-space:normal}} .roster b{{font-size:17px}} .roster span{{font-size:15px}}
+  .roster{{font-size:21px;line-height:24px;white-space:normal}} .roster b{{font-size:17px}} .roster span{{font-size:15px;margin-left:6px}}
   section .a.credits{{height:auto;overflow:visible;-webkit-mask:none;mask:none}} .reel{{animation:none}} .reel>ul+ul{{display:none}}
   section .a.thumb{{display:inline-block;position:relative;width:calc(50% - 10px);height:auto;aspect-ratio:287.5/226.5;margin:0 4px 16px 0;vertical-align:top}}
   .spin{{margin-top:8px}}
@@ -316,8 +316,8 @@ section .a.plogos{{max-width:420px}}
 <style>
 
 .roster{{list-style:none;margin:0;padding:0;font-family:'Merchant Copy','Courier New',monospace;font-size:calc(36 * var(--u));line-height:calc(38 * var(--u));white-space:nowrap}}
-.roster b{{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.02em;font-size:calc(29 * var(--u));margin-right:.3em}}
-.roster span{{font-size:calc(24 * var(--u))}}
+.roster b{{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.02em;font-size:calc(29 * var(--u));margin-right:0}}
+.roster span{{font-size:calc(24 * var(--u));margin-left:calc(9 * var(--u))}}
 /* SCROLLING CREDITS: the roster crawls upward on a loop and pauses on hover or focus */
 .credits{{height:calc(640 * var(--u));overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}}
 .reel{{animation:crawl 80s linear infinite}}
