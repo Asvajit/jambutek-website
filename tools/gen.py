@@ -274,6 +274,8 @@ section .a.plogos{{max-width:420px}}
 .chips button:hover{{color:var(--lime)}}.chips button[aria-pressed=true]:hover{{color:#000}}
 .flow{{height:calc(900 * var(--u));perspective:calc(1300 * var(--u));outline:none;touch-action:none;cursor:grab;user-select:none}}
 .flow:focus-visible{{outline:2px dashed var(--lime);outline-offset:-4px}}
+/* Fade the cover flow out at the top and bottom, like the roster. Delete this line to remove. */
+.flow{{-webkit-mask:linear-gradient(#0000,#000 15%,#000 85%,#0000);mask:linear-gradient(#0000,#000 15%,#000 85%,#0000)}}
 .cv{{position:absolute;left:0;top:calc(273.5 * var(--u));width:calc(348 * var(--u));height:calc(348 * var(--u));border:0;padding:0;background:#222 center/cover no-repeat;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .35s;display:grid;place-items:center;color:#fff;font:400 calc(90 * var(--u)) Anton,sans-serif;cursor:pointer}}
 .cv.disc{{background-size:88%;background-color:#111}}
 .panel{{height:calc(774.5 * var(--u))}}

@@ -35,7 +35,16 @@ function lay(){
   $('#fill').style.height=(p*100)+'%';$('#knob').style.top=(p*100)+'%';
   trk.setAttribute('aria-valuenow',cur+1);trk.setAttribute('aria-valuetext',r.cat+' '+r.t);
 }
-const go=n=>{n=Math.max(0,Math.min(list.length-1,n));if(n!==cur){cur=n;lay()}};
+// FLICK SOUND: soft click when the selected record changes. Remove this block and the tick() call in go() to drop it (or open with ?nosound).
+let actx=null,tbuf=null,tlast=0;const nosound=/[?&]nosound\b/.test(location.search);
+const wake=()=>{if(nosound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}};
+['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,wake,{passive:true}));
+function tick(){if(!actx)return;if(actx.state!=='running'){actx.resume().then(()=>{if(actx.state==='running')tick()}).catch(()=>{});return}const now=actx.currentTime;if(now-tlast<.035)return;tlast=now;
+  if(!tbuf){const n=Math.floor(actx.sampleRate*.03);tbuf=actx.createBuffer(1,n,actx.sampleRate);const d=tbuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}
+  const src=actx.createBufferSource();src.buffer=tbuf;src.playbackRate.value=.9+Math.random()*.2;
+  const f=actx.createBiquadFilter();f.type='bandpass';f.frequency.value=1900;f.Q.value=1.1;
+  const g=actx.createGain();g.gain.value=.11;src.connect(f).connect(g).connect(actx.destination);src.start(now)}
+const go=n=>{n=Math.max(0,Math.min(list.length-1,n));if(n!==cur){cur=n;lay();tick()}};
 const CW=[[102,14],[102,14],[218,15],[130,9],[130,0]];
 $('#chips').innerHTML=groups.map(([n,l],k)=>`<button data-k="${k}" aria-pressed="${k===0}" style="--cw:${CW[k][0]};--cg:${CW[k][1]}">${n} ${l.length}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=groups[+b.dataset.k];list=g[1];cur=0;for(const x of $('#chips').children)x.setAttribute('aria-pressed',x===b);build()};

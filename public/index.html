@@ -192,6 +192,8 @@ section .a.plogos{max-width:420px}
 .chips button:hover{color:var(--lime)}.chips button[aria-pressed=true]:hover{color:#000}
 .flow{height:calc(900 * var(--u));perspective:calc(1300 * var(--u));outline:none;touch-action:none;cursor:grab;user-select:none}
 .flow:focus-visible{outline:2px dashed var(--lime);outline-offset:-4px}
+/* Fade the cover flow out at the top and bottom, like the roster. Delete this line to remove. */
+.flow{-webkit-mask:linear-gradient(#0000,#000 15%,#000 85%,#0000);mask:linear-gradient(#0000,#000 15%,#000 85%,#0000)}
 .cv{position:absolute;left:0;top:calc(273.5 * var(--u));width:calc(348 * var(--u));height:calc(348 * var(--u));border:0;padding:0;background:#222 center/cover no-repeat;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s,opacity .35s;display:grid;place-items:center;color:#fff;font:400 calc(90 * var(--u)) Anton,sans-serif;cursor:pointer}
 .cv.disc{background-size:88%;background-color:#111}
 .panel{height:calc(774.5 * var(--u))}
@@ -349,7 +351,16 @@ function lay(){
   $('#fill').style.height=(p*100)+'%';$('#knob').style.top=(p*100)+'%';
   trk.setAttribute('aria-valuenow',cur+1);trk.setAttribute('aria-valuetext',r.cat+' '+r.t);
 }
-const go=n=>{n=Math.max(0,Math.min(list.length-1,n));if(n!==cur){cur=n;lay()}};
+// FLICK SOUND: soft click when the selected record changes. Remove this block and the tick() call in go() to drop it (or open with ?nosound).
+let actx=null,tbuf=null,tlast=0;const nosound=/[?&]nosound\b/.test(location.search);
+const wake=()=>{if(nosound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}};
+['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,wake,{passive:true}));
+function tick(){if(!actx)return;if(actx.state!=='running'){actx.resume().then(()=>{if(actx.state==='running')tick()}).catch(()=>{});return}const now=actx.currentTime;if(now-tlast<.035)return;tlast=now;
+  if(!tbuf){const n=Math.floor(actx.sampleRate*.03);tbuf=actx.createBuffer(1,n,actx.sampleRate);const d=tbuf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}
+  const src=actx.createBufferSource();src.buffer=tbuf;src.playbackRate.value=.9+Math.random()*.2;
+  const f=actx.createBiquadFilter();f.type='bandpass';f.frequency.value=1900;f.Q.value=1.1;
+  const g=actx.createGain();g.gain.value=.11;src.connect(f).connect(g).connect(actx.destination);src.start(now)}
+const go=n=>{n=Math.max(0,Math.min(list.length-1,n));if(n!==cur){cur=n;lay();tick()}};
 const CW=[[102,14],[102,14],[218,15],[130,9],[130,0]];
 $('#chips').innerHTML=groups.map(([n,l],k)=>`<button data-k="${k}" aria-pressed="${k===0}" style="--cw:${CW[k][0]};--cg:${CW[k][1]}">${n} ${l.length}</button>`).join('');
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const g=groups[+b.dataset.k];list=g[1];cur=0;for(const x of $('#chips').children)x.setAttribute('aria-pressed',x===b);build()};
