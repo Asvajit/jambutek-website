@@ -48,10 +48,13 @@ rels = rels[::-1]
 json.dump(covers, open('/home/claude/site2/covers.json', 'w'))
 rels += [dict(k='wax', cat='JMBWX002', t='JambuWax 002', a='Prodot, Mehlor, Mbius', y='2021', img='wax2a.webp', disc=1),
          dict(k='wax', cat='JMBWX001', t='JambuWax 001', a='AWSI, Prodot, Asvajit', y='2019', img='wax1a.webp', disc=1)]
-rels += [dict(k='mix', cat='Jambucast 54', t='Jambucast 54', a='Skiba', img='jc54.jpg'),
-         dict(k='mix', cat='Jambucast 52', t='Jambucast 52', a='Nigel Perera', img='jc52.jpg')]
-for n, who in [('010', 'Cue-Matic'), ('009', 'Asvajit'), ('008', 'Nigel Perera'), ('007', 'Fly District'), ('006', 'Tief'), ('005', 'Asvajit')]:
-    rels.append(dict(k='mix', cat='Jambucast ' + n, t='Jambucast ' + n, a=who, num=n))
+# Jambucasts from the label's SoundCloud (number, artist, track slug, date, artwork).
+for n, who, slug, date, art in [l.rstrip('\n').split('|') for l in open('/home/claude/site2/tools_data/jambucasts.txt', encoding='utf-8')]:
+    rels.append(dict(k='mix', cat='Jambucast ' + n, t='Jambucast ' + n, a=who, y=date[:4], img=f'covers/jc{n}.jpg',
+                     rimg='https://i1.sndcdn.com/' + art, sc='https://soundcloud.com/jambutek/' + slug,
+                     mc='https://www.mixcloud.com/search/?q=' + 'Jambucast' + n + '&type=cloudcast'))
+    covers.append(dict(id='jc' + n, url='https://i1.sndcdn.com/' + art))
+json.dump(covers, open('/home/claude/site2/covers.json', 'w'))
 
 roster = """ABRANTES|Brazil;AFTAHRS|UK;AGUS GARCIA|Argentina;AGUSTIN BARBEI|Argentina;A-JAY|Sri Lanka;ALEXXO|Sri Lanka;APOTEOZ|UK;ARIS|Italy;ASVAJIT|Sri Lanka;AUDIO UNITS|India;AWSI|Argentina;SEBASTIAN ALBRECHT|Germany;BARBARA ALVAREZ|Mexico;BLIND MINDED|UK;BLURRY SLUR|India;BRUNO BERNADES|Brazil;CHRAM|Spain;CUE MATIC|Sri Lanka;CURIO|Sri Lanka;DENSO|Venezuela;DINELKA|Sri Lanka;DJ BRAVER|Argentina;DJ SHIYAM|Sri Lanka;FLIPPY|Sri Lanka;FLY DISTRICT|Colombia;FUNKYTINO|UK;GEVE|Sri Lanka;GUS BONANI|Argentina;HAMZA|India;HANGORA|France;HOSTOX|Romania;JAMER|Argentina;JAMES REID|UK;JAP|Canada;JO.AN JULIAN|Dominican Rep;JOSEPH V|Italy;JOTA|Argentina;KEN AOKI|Japan;KENDERS|USA;KEVIN ARGA|Argentina;KNATE KOTI|South Africa;LOW VOLUME|Germany;LUDOWICK|Barcelona;MADNESS BA|Portugal;MAX SIVKOV|Russia;MBIUS|Germany;MEHLOR|UK;MENIMAL|Maldives;TOM MEYER / MYR|UK;NIC DAVID|UK;NIGEL PERERA|Sri Lanka;NIKIZI|France;NIU|Mexico;OVERSHIFT|USA;PATRICK ZIGON|Germany;PAWAS|Germany;PHEEK|Canada;PRODOT|Argentina;RAMACOD|Portugal;RUPERT ELLIS|UK;S II P|Estonia;SOLEMN|Argentina;SWEETIE|Sri Lanka;TEX TURE|Portugal;VAN LUUP|Sri Lanka;WOOKA|France;ZAMBIANCKI|Italy"""
 roster = [r.split('|') for r in roster.split(';')]
@@ -271,6 +274,11 @@ section .a.plogos{{max-width:420px}}
 .fill{{position:absolute;left:0;top:0;width:100%;background:var(--lime);border-radius:99px}}
 .knob{{position:absolute;left:50%;width:calc(15.5 * var(--u));height:calc(15.5 * var(--u));margin:calc(-7.75 * var(--u)) 0 0 calc(-7.75 * var(--u));border-radius:50%;background:var(--lime)}}
 .strip a{{position:absolute;top:0;bottom:0}}
+.mixbuy{{display:flex;align-items:center;gap:calc(22 * var(--u));font-size:calc(30 * var(--u));line-height:1.2;color:#fff;white-space:nowrap}}
+.mixbuy[hidden],#buy[hidden]{{display:none!important}}
+.mixbuy span{{opacity:.55;font-size:.6em}}
+.mixbuy a{{color:#fff;text-decoration:underline;text-decoration-thickness:calc(2 * var(--u));text-underline-offset:calc(5 * var(--u));transition:color .15s,transform .25s cubic-bezier(.3,1.9,.5,1);display:inline-block}}
+.mixbuy a:hover,.mixbuy a:focus-visible{{color:var(--lime);transform:rotate(-2deg) scale(1.05)}}
 </style>
 <section id="releases" class="dark" aria-labelledby="h-rel">
  <div class="fr">
@@ -281,6 +289,7 @@ section .a.plogos{{max-width:420px}}
   <div class="a mc" id="rmeta" {a(70.3, mc_top(590.6, 34.6))}></div>
   <div class="a nw mc small lab" {a(70.5, mc_top(645.4, 22))}>LISTEN/BUY</div>
   <div class="a stores strip" id="buy" {a(70, 664, 619)}><img src="img/stores-5.png" alt="Beatport, Bandcamp, Spotify, Apple Music, SoundCloud"></div>
+  <div class="a an mixbuy" id="mixbuy" {a(70, 664, 619)} hidden><span>LISTEN ON</span><a id="mxsc" target="_blank" rel="noopener">SOUNDCLOUD</a><a id="mxmc" target="_blank" rel="noopener">MIXCLOUD</a></div>
   <div class="a nw mc small lab" {a(70.5, mc_top(747, 22))}>SORT</div>
   <div class="a chips" id="chips" {a(70, 764)} role="group" aria-label="Sort releases"></div>
   <div class="a flow" id="flow" {a(907, 0, 349)} tabindex="0" role="listbox" aria-label="Back catalogue. Scroll, drag or use the up and down arrow keys."></div>

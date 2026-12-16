@@ -5,18 +5,18 @@ const $=s=>document.querySelector(s);
 const R=__DATA__;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const q=s=>encodeURIComponent('Jambutek '+s);
-const STORES=[['Beatport',r=>r.bp||'https://www.beatport.com/search?q='+q(r.t)],['Bandcamp',r=>r.bc||'https://bandcamp.com/search?q='+q(r.t)],['Spotify',r=>'https://open.spotify.com/search/'+q(r.t)],['Apple Music',r=>'https://music.apple.com/us/search?term='+q(r.t)],['SoundCloud',r=>'https://soundcloud.com/search?q='+q(r.t)]];
+const STORES=[['Beatport',r=>r.bp||'https://www.beatport.com/search?q='+q(r.t)],['Bandcamp',r=>r.bc||'https://bandcamp.com/search?q='+q(r.t)],['Spotify',r=>'https://open.spotify.com/search/'+q(r.t)],['Apple Music',r=>'https://music.apple.com/us/search?term='+q(r.t)],['SoundCloud',r=>r.sc||'https://soundcloud.com/search?q='+q(r.t)]];
 const SPOTS=[[0,15.4],[21.6,16.9],[44.4,13.1],[63.5,11],[80.8,19.2]];
 const groups=[['All',R],['EPs',R.filter(r=>r.k==='ep')],['Compilations',R.filter(r=>r.k==='va')],['Vinyl',R.filter(r=>r.k==='wax')],['Mixes',R.filter(r=>r.k==='mix')]];
 const flow=$('#flow'),trk=$('#trk');
 let list=R,cur=R.findIndex(r=>r.cat==='JBTK035'),els=[];
 const cols=['#e9414b','#3d6db5','#3fbfa6'];
 function build(){
-  flow.innerHTML=list.map((r,i)=>`<button class="cv${r.disc?' disc':''}" data-i="${i}" role="option" aria-label="${esc(r.cat+' '+r.t)}" style="${r.img&&!r.rimg?`background-image:url(img/${r.img})`:`background:${r.rimg?'#1b1b1b':cols[i%3]}`}">${r.num?esc(r.num):''}</button>`).join('');
+  flow.innerHTML=list.map((r,i)=>`<button class="cv${r.disc?' disc':''}" data-i="${i}" role="option" aria-label="${esc(r.cat+' '+r.t)}" style="${r.img&&!r.rimg?`background-image:url(img/${r.img})`:`background-color:${r.rimg?'#1b1b1b':cols[i%3]}`}">${r.num?esc(r.num):''}</button>`).join('');
   els=[...flow.children];trk.setAttribute('aria-valuemax',list.length);lay();
 }
 const done=new WeakSet();
-function cover(el,r){if(!r.rimg||done.has(el))return;done.add(el);const tryIt=(u,next)=>{const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${u}")`};im.onerror=next;im.src=u};tryIt('img/'+r.img,()=>tryIt(r.rimg,()=>{el.style.background=cols[els.indexOf(el)%3]}))}
+function cover(el,r){if(!r.rimg||done.has(el))return;done.add(el);const tryIt=(u,next)=>{const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("${u}")`};im.onerror=next;im.src=u};tryIt('img/'+r.img,()=>tryIt(r.rimg,()=>{el.style.backgroundColor=cols[els.indexOf(el)%3]}))}
 function lay(){
   const u=flow.clientWidth/349,H=flow.clientHeight,S=348*u,top=(H-S)/2;
   els.forEach((el,i)=>{const d=i-cur,a=Math.abs(d),g=Math.sign(d);
@@ -28,6 +28,7 @@ function lay(){
   $('#rtitle').textContent=(r.a?r.a+' - ':'')+(r.k==='mix'?r.cat:r.t);
   $('#rtitle').style.textTransform='uppercase';
   $('#rmeta').textContent=[r.y,r.k==='mix'?'MIX':r.k==='va'?'COMPILATION':r.cat].filter(Boolean).join(' / ');
+  const mx=r.k==='mix';$('#buy').hidden=mx;$('#mixbuy').hidden=!mx;if(mx){$('#mxsc').href=r.sc;$('#mxmc').href=r.mc;$('#mxsc').setAttribute('aria-label','SoundCloud: '+r.t);$('#mxmc').setAttribute('aria-label','Mixcloud: '+r.t)}
   $('#buy').querySelectorAll('a').forEach(x=>x.remove());
   STORES.forEach(([n,f],k)=>{const x=document.createElement('a');x.href=f(r);x.target='_blank';x.rel='noopener';x.setAttribute('aria-label',n+': '+r.t);x.style.left=SPOTS[k][0]+'%';x.style.width=SPOTS[k][1]+'%';$('#buy').appendChild(x)});
   const p=list.length>1?cur/(list.length-1):0;
