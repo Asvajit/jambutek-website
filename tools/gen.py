@@ -222,9 +222,11 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
 .dg i span{{display:block;height:1em}}
 .stat>span{{display:block;font-family:'Merchant Copy','Courier New',monospace;font-size:calc(27 * var(--u));line-height:.75;margin-top:calc(6 * var(--u));letter-spacing:.01em}}
 .stat b{{transition:color .2s}}.stat:hover b{{color:var(--pink)}}
-/* TITLE ANIMATION: letters of each section title rise into place when the title scrolls into view. Remove these two rules and the TITLE ANIMATION block in the script to drop it. */
-.tt i{{display:inline-block;font-style:normal;white-space:pre;opacity:0;transform:translateY(.45em) rotate(5deg);transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .2s}}
-.tt.in i{{opacity:1;transform:none;transition-delay:calc(var(--i) * 30ms)}}
+/* TITLE FLOAT: section titles drift gently up and down with a tiny tilt, like the Jam Studio menu logo (7 s). Delete these lines to remove. */
+h2.fs{{animation:ttFloat 7s ease-in-out infinite;transform-origin:50% 60%}}
+#h-partners{{animation-delay:-1.4s}}#h-rel{{animation-delay:-2.8s}}#h-art{{animation-delay:-4.2s}}#h-fun{{animation-delay:-5.6s}}
+@keyframes ttFloat{{0%,100%{{transform:translateY(0) rotate(-.4deg)}}50%{{transform:translateY(calc(-6 * var(--u,1px))) rotate(.4deg)}}}}
+@media (prefers-reduced-motion:reduce){{h2.fs{{animation:none}}}}
 .stores{{position:relative}}.a.stores{{position:absolute}}
 .stores img{{width:100%;height:auto}}
 .stores a{{position:absolute;top:0;bottom:0}}
