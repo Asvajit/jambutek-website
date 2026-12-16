@@ -112,7 +112,10 @@ p{{margin:0}}
   .e.R{{right:calc(var(--x) * var(--u))}}
   .giant{{position:absolute;left:0;font-size:calc(100vw / 3.9194);line-height:1;white-space:nowrap;margin-left:calc(-0.0186 * 100vw / 3.9194);pointer-events:none}}
   .cliptop{{overflow:visible}}
-  .e{{clip-path:inset(0 0 calc(var(--cb,0) * var(--u)) 0)}}
+  .e{{clip-path:inset(0 0 calc(var(--cb,0) * var(--u) + var(--py,0px)) 0)}}
+  /* PARALLAX (remove with the script block of the same name) */
+  .ch{{transform:translate3d(0,var(--py,0px),0);will-change:transform}}
+  .ch.flip{{transform:translate3d(0,var(--py,0px),0) scaleX(-1)}}
   .phone{{display:none!important}}
 }}
 /* ---------- phone and portrait: the same sections, stacked ---------- */
