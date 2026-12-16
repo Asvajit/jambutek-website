@@ -323,7 +323,7 @@ section .a.plogos{{max-width:420px}}
 .roster span{{font-size:calc(24 * var(--u));margin-left:calc(9 * var(--u))}}
 /* SCROLLING CREDITS: two columns, each holding a different half of the roster (so no name shows twice); the left crawls up, the right crawls down. Pauses on hover or focus. */
 .credits{{height:calc(640 * var(--u));overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}}
-.credits{{display:flex}}.credits .up{{flex:none;width:calc(312 * var(--u))}}
+.credits{{display:flex}}.credits .up{{flex:none;width:calc(328 * var(--u))}}
 .reel{{animation:crawl 41s linear infinite}}.reel.down{{animation-duration:39.8s;animation-direction:reverse}}
 .credits:hover .reel,.credits:focus .reel{{animation-play-state:paused}}
 @keyframes crawl{{to{{transform:translateY(-50%)}}}}
@@ -333,7 +333,7 @@ section .a.plogos{{max-width:420px}}
  <div class="e L flip ch" {a(-326.8, -178.8, 1200.8, extra="--cb:122;")}><img crossorigin="anonymous" src="anim/bubble.webp" alt="Animated character in a striped scarf blowing a pink bubblegum bubble" width="1024" height="1024"><i class="dz" style="--m:url(anim/bubble.webp)"></i></div>
  <div class="fr">
   <h2 id="h-art" class="a nw an fs" {a(818.2, anton_top(161.7, 73), fs=73)}>ARTIST ROSTER</h2>
-  <div class="a credits" {a(818, 204, 586)} tabindex="0" aria-label="Artist roster, scrolling in two columns. Hover or focus to pause."><div class="reel up"><ul class="roster">{rows(col1)}</ul><ul class="roster" aria-hidden="true">{rows(col1)}</ul></div><div class="reel down"><ul class="roster">{rows(col2)}</ul><ul class="roster" aria-hidden="true">{rows(col2)}</ul></div></div>
+  <div class="a credits" {a(818, 204, 602)} tabindex="0" aria-label="Artist roster, scrolling in two columns. Hover or focus to pause."><div class="reel up"><ul class="roster">{rows(col1)}</ul><ul class="roster" aria-hidden="true">{rows(col1)}</ul></div><div class="reel down"><ul class="roster">{rows(col2)}</ul><ul class="roster" aria-hidden="true">{rows(col2)}</ul></div></div>
  </div>
 </section>
 
@@ -347,7 +347,7 @@ section .a.plogos{{max-width:420px}}
 .thumb img:nth-child(2){{animation-delay:4s}}.thumb img:nth-child(3){{animation-delay:8s}}
 .thumb+.thumb img{{animation-duration:12s}}.thumb+.thumb img:nth-child(1){{animation-delay:2s}}.thumb+.thumb img:nth-child(2){{animation-delay:6s}}.thumb+.thumb img:nth-child(3){{animation-delay:10s}}
 @keyframes tf{{0%{{opacity:0}}6%{{opacity:1}}33%{{opacity:1}}40%{{opacity:0}}100%{{opacity:0}}}}
-.playroom{{display:grid;place-items:center;width:calc(312 * var(--u));height:calc(41 * var(--u));background:url(img/btn-playroom.png) center/100% 100% no-repeat;color:#000;text-decoration:none;font-size:calc(34.6 * var(--u));line-height:1;padding-top:calc(4 * var(--u))}}
+.playroom{{display:grid;place-items:center;width:calc(328 * var(--u));height:calc(41 * var(--u));background:url(img/btn-playroom.png) center/100% 100% no-repeat;color:#000;text-decoration:none;font-size:calc(34.6 * var(--u));line-height:1;padding-top:calc(4 * var(--u))}}
 .playroom{{transition:transform .28s cubic-bezier(.3,1.9,.5,1)}}
 .playroom:hover,.playroom:focus-visible{{background-image:url(img/btn-playroom-pink.png);color:#fff;transform:rotate(-2.5deg) scale(1.05)}}
 .spin{{display:flex;align-items:center;gap:calc(16 * var(--u));background:none;border:0;padding:0;color:var(--lime);font:400 calc(63.4 * var(--u))/1 'Merchant Copy',monospace;cursor:pointer}}
