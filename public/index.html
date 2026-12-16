@@ -411,13 +411,6 @@ if(roll){
   const so=new IntersectionObserver(es=>{for(const en of es){if(en.isIntersecting){setStats(false,false);void document.body.offsetWidth;setStats(true,true)}else setStats(false,false)}},{threshold:.9});
   const row=document.querySelector('.stat');if(row)so.observe(row);
 }else setStats(true,false);
-// CURSOR TRAIL: the rainbow cursor from cursor-effects by Tim Holman (github.com/tholman/cursor-effects, MIT licence), in pink and white.
-// Remove this block to drop it (or open with ?notrail). Only runs with a mouse; the library itself stays off when the device asks for reduced motion.
-if(matchMedia('(pointer:fine)').matches&&!/[?&]notrail\b/.test(location.search)){
-  const rainbowCursor=function(t){let e,n,i,o=t&&t.element,s=o||document.body,h=window.innerWidth,c=window.innerHeight,l={x:h/2,y:h/2},a=[];const r=t?.length||20,d=t?.colors||["#FE0000","#FD8C00","#FFE500","#119F0B","#0644B3","#C22EDC"],u=t?.size||3;let A=!1;const m=window.matchMedia("(prefers-reduced-motion: reduce)");function g(){if(m.matches)return console.log("This browser has prefers reduced motion turned on, so the cursor did not init"),!1;e=document.createElement("canvas"),n=e.getContext("2d"),e.style.top="0px",e.style.left="0px",e.style.pointerEvents="none",o?(e.style.position="absolute",s.appendChild(e),e.width=s.clientWidth,e.height=s.clientHeight):(e.style.position="fixed",document.body.appendChild(e),e.width=h,e.height=c),s.addEventListener("mousemove",p),window.addEventListener("resize",f),y()}function f(t){h=window.innerWidth,c=window.innerHeight,o?(e.width=s.clientWidth,e.height=s.clientHeight):(e.width=h,e.height=c)}function p(t){if(o){const e=s.getBoundingClientRect();l.x=t.clientX-e.left,l.y=t.clientY-e.top}else l.x=t.clientX,l.y=t.clientY;if(!1===A){A=!0;for(let t=0;t<r;t++)e=l.x,n=l.y,void 0,a.push(new w(e,n))}var e,n}function y(){!function(){n.clearRect(0,0,h,c),n.lineJoin="round";let t=[],e=l.x,i=l.y;a.forEach((function(n,o,s){let h=s[o+1]||s[0];n.position.x=e,n.position.y=i,t.push({x:e,y:i}),e+=.4*(h.position.x-n.position.x),i+=.4*(h.position.y-n.position.y)})),d.forEach(((e,i)=>{n.beginPath(),n.strokeStyle=e,t.length&&n.moveTo(t[0].x,t[0].y+i*(u-1)),t.forEach(((t,e)=>{0!==e&&n.lineTo(t.x,t.y+i*u)})),n.lineWidth=u,n.lineCap="round",n.stroke()}))}(),i=requestAnimationFrame(y)}function v(){e.remove(),cancelAnimationFrame(i),s.removeEventListener("mousemove",p),window.addEventListener("resize",f)}function w(t,e){this.position={x:t,y:e}}return m.onchange=()=>{m.matches?v():g()},g(),{destroy:v}};
-  rainbowCursor({length:20,size:3,colors:['#ec166c','#ffffff','#ec166c','#ffffff']});
-  const cv=document.body.lastElementChild;if(cv&&cv.tagName==='CANVAS')cv.style.zIndex=9998;
-}
 }
 </script>
 </body>
