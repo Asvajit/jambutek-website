@@ -81,6 +81,10 @@ img{{display:block;max-width:100%;height:auto}}
 .page{{overflow:clip}}
 .flip{{transform:scaleX(-1)}}
 .e,.fox,.giant{{pointer-events:none}}
+.a{{z-index:60}}
+.giant{{z-index:5}}
+.e,.a.fox{{z-index:10}}
+.a.flow,.a.thumb,#slots.a{{z-index:20}}
 a{{color:inherit}}
 .mc{{font-family:'Merchant Copy','Courier New',monospace;font-weight:400}}
 .an{{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400}}
@@ -105,15 +109,16 @@ p{{margin:0}}
   .e.L{{left:calc(var(--x) * var(--u))}}
   .e.R{{right:calc(var(--x) * var(--u))}}
   .giant{{position:absolute;left:0;font-size:calc(100vw / 3.9194);line-height:1;white-space:nowrap;margin-left:calc(-0.0186 * 100vw / 3.9194);pointer-events:none}}
-  .cliptop{{overflow:visible;clip-path:inset(-200vh -10vw 0 -10vw)}}
+  .cliptop{{overflow:visible}}
+  .e{{clip-path:inset(0 0 calc(var(--cb,0) * var(--u)) 0)}}
   .phone{{display:none!important}}
 }}
 /* ---------- phone and portrait: the same sections, stacked ---------- */
 @media not ((min-width:900px) and (min-aspect-ratio:1/1)){{
   section,footer{{padding:32px 20px 0}}
   .fr{{display:block}}
-  .a{{display:block;margin:0 0 16px}}
-  .e{{display:block;width:calc(100% + 40px);max-width:none;margin:8px -20px 0}}
+  .a{{display:block;position:relative;margin:0 0 16px}}
+  .e{{display:block;position:relative;width:calc(100% + 40px);max-width:none;margin:8px -20px 0}}
   .giant{{font-size:calc((100vw - 40px) / 3.9194);line-height:.86;margin:16px 0 0;pointer-events:none}}
   #top .giant{{order:3}}
   #top{{display:flex;flex-direction:column}} #top .fr{{order:1}}
@@ -148,8 +153,8 @@ p{{margin:0}}
 </style>
 </head>
 <body>
-<!-- DITHER TEXTURE: start. To remove, delete this block (or open the site with ?nodither to compare). Strength = opacity. -->
-<style>#dither{{position:fixed;inset:0;z-index:999;pointer-events:none;opacity:.16;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAmUlEQVR4XnWPIQoCUQBE34hhg9GwwQN4BfsWwajB4AE8ghfwCp5AbBu1Wb2CJ5BNRrE9+ahgMT0GhscMqkBfPQONegeGagvMe0m26iZJpT6THNRlkrF67al1ku6HpfQtVwA3dQTs1RXwUAfAUZ0VA0n4x7LhpE6TTNRLkp26TlKrXTF03/BhleSpb5YN5WkfOKsNcFeHQKsuXkdTfAGWgS6KAAAAAElFTkSuQmCC) 0 0/16px 16px;image-rendering:pixelated}}</style>
+<!-- DITHER TEXTURE: start. Sits above backgrounds and illustrations, below text, logos and controls. To remove, delete this block (or open the site with ?nodither to compare). Strength = opacity. -->
+<style>#dither{{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.16;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAmUlEQVR4XnWPIQoCUQBE34hhg9GwwQN4BfsWwajB4AE8ghfwCp5AbBu1Wb2CJ5BNRrE9+ahgMT0GhscMqkBfPQONegeGagvMe0m26iZJpT6THNRlkrF67al1ku6HpfQtVwA3dQTs1RXwUAfAUZ0VA0n4x7LhpE6TTNRLkp26TlKrXTF03/BhleSpb5YN5WkfOKsNcFeHQKsuXkdTfAGWgS6KAAAAAElFTkSuQmCC) 0 0/16px 16px;image-rendering:pixelated}}</style>
 <div id="dither" aria-hidden="true"></div>
 <script>if(/[?&]nodither/.test(location.search))document.getElementById('dither').remove()</script>
 <!-- DITHER TEXTURE: end -->
@@ -157,7 +162,7 @@ p{{margin:0}}
 
 <!-- 1 · HERO -->
 <style>
-#top{{z-index:1}}
+
 #top .giant{{color:var(--ink)}}
 .logo{{display:flex;align-items:center;text-decoration:none;color:var(--ink)}}
 .logo img{{width:calc(47 * var(--u));height:auto}}
@@ -167,7 +172,7 @@ nav.tapes a{{display:grid;place-items:center;width:calc(145 * var(--u));height:c
 nav.tapes a{{transition:transform .28s cubic-bezier(.3,1.9,.5,1)}}
 nav.tapes a:hover,nav.tapes a:focus-visible{{background-image:url(img/tape-pink.png);transform:rotate(-4deg) scale(1.06)}}
 nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{transform:rotate(3.5deg) scale(1.06)}}
-.fox{{z-index:2}}
+
 </style>
 <section id="top" class="lime" aria-label="Jambutek Recordings">
  <div class="giant an" aria-hidden="true" style="font-size:calc(100vw / 3.7113);margin-left:-5.5556vw;top:calc(566 * var(--u) - 0.0642 * 100vw / 3.7113)">JAMBUTEK</div>
@@ -182,7 +187,7 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
 
 <!-- 2 · ABOUT -->
 <style>
-#about{{z-index:2}}
+
 .stats{{display:flex}}
 .a.stat{{transform:translateX(-50%);text-align:center}}
 .stat b{{display:flex;justify-content:center;height:1em;color:var(--lime);font-size:calc(73.9 * var(--u));line-height:1;font-weight:400}}
@@ -206,12 +211,12 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
   <div class="a an stat" {a(324.75, anton_top(773.5, 73.9))}><b>60</b><span style="font-family:Helvetica,Arial,sans-serif">MIXES</span></div>
   <div class="a an stat" {a(444.25, anton_top(773.5, 73.9))}><b>70</b><span style="font-family:Helvetica,Arial,sans-serif">RELEASES</span></div>
  </div>
- <img class="e R" {a(1440 - 538 - 1184.2, -135, 1184.2)} src="anim/snail.webp" alt="Animated snail-hedgehog creature licking a dripping shell" width="1280" height="1280">
+ <img class="e R" {a(1440 - 538 - 1184.2, -135, 1184.2, extra="--cb:149.2;")} src="anim/snail.webp" alt="Animated snail-hedgehog creature licking a dripping shell" width="1280" height="1280">
 </section>
 
 <!-- 3 · PARTNERS -->
 <style>
-#partners{{z-index:3}}
+
 .plogos{{position:relative;aspect-ratio:1535/1609}}
 section .a.plogos{{max-width:420px}}
 .plogos img{{position:absolute;height:auto;max-width:none;transition:transform .3s cubic-bezier(.3,1.9,.5,1);transform-origin:50% 60%}}
@@ -222,7 +227,7 @@ section .a.plogos{{max-width:420px}}
 .ka{{font-family:Karla,Helvetica,Arial,sans-serif;font-size:calc(28 * var(--u));line-height:calc(33.6 * var(--u))}}
 </style>
 <section id="partners" class="lime cliptop" aria-labelledby="h-partners">
- <img class="e L flip" {a(-294.8, -76.9, 1228.5)} src="anim/dino.webp" alt="Animated green dinosaur in sunglasses breathing fire" width="1024" height="1024">
+ <img class="e L flip" {a(-294.8, -76.9, 1228.5, extra="--cb:251.6;")} src="anim/dino.webp" alt="Animated green dinosaur in sunglasses breathing fire" width="1024" height="1024">
  <div class="fr">
   <h2 id="h-partners" class="a nw an fs" {a(928.1, anton_top(160.2, 73), fs=73)}>PARTNERS</h2>
   <p class="a ka" {a(927.7, ka_top(223.1, 28, 33.6), 430)}>We work with a number of like-minded organizations on events, outreach programmes, label showcases and more.</p>
@@ -232,7 +237,7 @@ section .a.plogos{{max-width:420px}}
 
 <!-- 4 · BACK CATALOGUE -->
 <style>
-#releases{{z-index:4}}
+
 .small{{font-size:calc(22 * var(--u));line-height:1}}
 #rtitle{{font-size:calc(34.6 * var(--u));line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 #rmeta{{font-size:calc(34.6 * var(--u));line-height:1;white-space:nowrap}}
@@ -279,12 +284,12 @@ section .a.plogos{{max-width:420px}}
 
 <!-- 5 · ARTIST ROSTER -->
 <style>
-#artists{{z-index:5}}
+
 .roster{{list-style:none;margin:0;padding:0;font-family:Karla,Helvetica,Arial,sans-serif;font-size:calc(12.5 * var(--u));line-height:calc(17.33 * var(--u));white-space:nowrap}}
 .roster b{{font-family:Archivo,'Arial Black',sans-serif;font-stretch:125%;font-weight:800;letter-spacing:.06em}}
 </style>
 <section id="artists" class="lime cliptop" aria-labelledby="h-art">
- <img class="e L flip" {a(-326.8, -178.8, 1200.8)} src="anim/bubble.webp" alt="Animated character in a striped scarf blowing a pink bubblegum bubble" width="1024" height="1024">
+ <img class="e L flip" {a(-326.8, -178.8, 1200.8, extra="--cb:122;")} src="anim/bubble.webp" alt="Animated character in a striped scarf blowing a pink bubblegum bubble" width="1024" height="1024">
  <div class="fr">
   <h2 id="h-art" class="a nw an fs" {a(818.2, anton_top(161.7, 73), fs=73)}>ARTIST ROSTER</h2>
   <ul class="a roster" {a(818, ka_top(225.4, 12.5, 17.33))}>{rows(col1)}</ul>
@@ -294,7 +299,7 @@ section .a.plogos{{max-width:420px}}
 
 <!-- 6 · XTRA FUN -->
 <style>
-#studio{{z-index:6}}
+
 .thumb{{background:#191919;height:calc(226.5 * var(--u))}}
 .thumb{{overflow:hidden}}
 .thumb img{{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;animation:tf 12s infinite}}
@@ -303,7 +308,8 @@ section .a.plogos{{max-width:420px}}
 .thumb+.thumb img{{animation-duration:12s}}.thumb+.thumb img:nth-child(1){{animation-delay:2s}}.thumb+.thumb img:nth-child(2){{animation-delay:6s}}.thumb+.thumb img:nth-child(3){{animation-delay:10s}}
 @keyframes tf{{0%{{opacity:0}}6%{{opacity:1}}33%{{opacity:1}}40%{{opacity:0}}100%{{opacity:0}}}}
 .playroom{{display:grid;place-items:center;width:calc(312 * var(--u));height:calc(41 * var(--u));background:url(img/btn-playroom.png) center/100% 100% no-repeat;color:#000;text-decoration:none;font-size:calc(34.6 * var(--u));line-height:1;padding-top:calc(4 * var(--u))}}
-.playroom:hover{{filter:brightness(1.08)}}
+.playroom{{transition:transform .28s cubic-bezier(.3,1.9,.5,1)}}
+.playroom:hover,.playroom:focus-visible{{background-image:url(img/btn-playroom-pink.png);color:#fff;transform:rotate(-2.5deg) scale(1.05)}}
 .spin{{display:flex;align-items:center;gap:calc(16 * var(--u));background:none;border:0;padding:0;color:var(--lime);font:400 calc(63.4 * var(--u))/1 'Merchant Copy',monospace;cursor:pointer}}
 .spin .chev.r{{width:calc(21 * var(--u));height:calc(37 * var(--u))}}
 .spin:hover{{color:#fff}}
@@ -324,7 +330,7 @@ section .a.plogos{{max-width:420px}}
 
 <!-- 7 · FOOTER -->
 <style>
-footer{{z-index:7}}
+
 footer .big{{font-size:calc(63.4 * var(--u));line-height:1;color:var(--lime);text-decoration:none;display:flex;align-items:center;gap:calc(28 * var(--u))}}
 footer .big .chev{{width:calc(44 * var(--u));height:calc(27 * var(--u))}}
 footer a.big:hover{{color:#fff}}
@@ -337,7 +343,7 @@ footer ul a:hover,.mail:hover{{color:var(--lime)}}
 .icons img{{width:100%;height:100%}}
 .icons a:hover{{opacity:.7}}
 footer .giant{{color:var(--lime)}}
-footer .e{{z-index:3}}
+
 </style>
 <footer id="more" class="dark cliptop" style="position:relative">
  <img class="e R flip" {a(-141.4, -113.6, 828.9)} src="anim/cat.webp" alt="Animated blue cat twirling an umbrella and holding a teddy bear" width="1024" height="1024">
