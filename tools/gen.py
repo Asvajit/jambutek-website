@@ -220,7 +220,11 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
 .dg{{display:block;height:1em;overflow:hidden}}
 .dg i{{display:block;font-style:normal;will-change:transform}}
 .dg i span{{display:block;height:1em}}
-.stat>span{{display:block;font-size:calc(18.1 * var(--u));line-height:1;margin-top:calc(5 * var(--u));letter-spacing:.01em}}
+.stat>span{{display:block;font-family:'Merchant Copy','Courier New',monospace;font-size:calc(27 * var(--u));line-height:.75;margin-top:calc(6 * var(--u));letter-spacing:.01em}}
+.stat b{{transition:color .2s}}.stat:hover b{{color:var(--pink)}}
+/* TITLE ANIMATION: letters of each section title rise into place when the title scrolls into view. Remove these two rules and the TITLE ANIMATION block in the script to drop it. */
+.tt i{{display:inline-block;font-style:normal;white-space:pre;opacity:0;transform:translateY(.45em) rotate(5deg);transition:transform .55s cubic-bezier(.2,1.5,.4,1),opacity .2s}}
+.tt.in i{{opacity:1;transform:none;transition-delay:calc(var(--i) * 30ms)}}
 .stores{{position:relative}}.a.stores{{position:absolute}}
 .stores img{{width:100%;height:auto}}
 .stores a{{position:absolute;top:0;bottom:0}}
@@ -232,10 +236,10 @@ nav.tapes a:nth-child(even):hover,nav.tapes a:nth-child(even):focus-visible{{tra
   <p class="a body" {a(70.3, ar_top(238, 28.13, 37.5), 533)}>Sri Lanka’s longest running electronic music label, Jambutek Recordings champions alternative sounds and local talent. Rooted in Colombo’s underground, the label releases music by producers from the island and around the world, exploring the fringes of minimal house, dub-techno, UKG, and breakbeats.</p>
   <div class="a stores" {a(69, 536, 251)}><img src="img/stores-a.png" alt="Beatport and Bandcamp"><a href="#" style="left:0;width:38%" aria-label="Jambutek on Beatport"></a><a href="#" style="left:53%;width:47%" aria-label="Jambutek on Bandcamp"></a></div>
   <div class="a stores" {a(332, 537, 133)}><img src="img/stores-b.png" alt="SoundCloud"><a href="#" style="left:0;width:100%" aria-label="Jambutek on SoundCloud"></a></div>
-  <div class="a an stat" {a(100.25, anton_top(773.5, 73.9))}><b>12</b><span style="font-family:Helvetica,Arial,sans-serif">YEARS</span></div>
-  <div class="a an stat" {a(216.1, anton_top(773.5, 73.9))}><b>50</b><span style="font-family:Helvetica,Arial,sans-serif">ARTISTS</span></div>
-  <div class="a an stat" {a(324.75, anton_top(773.5, 73.9))}><b>60</b><span style="font-family:Helvetica,Arial,sans-serif">MIXES</span></div>
-  <div class="a an stat" {a(444.25, anton_top(773.5, 73.9))}><b>70</b><span style="font-family:Helvetica,Arial,sans-serif">RELEASES</span></div>
+  <div class="a an stat" {a(100.25, anton_top(773.5, 73.9))}><b>12</b><span>YEARS</span></div>
+  <div class="a an stat" {a(216.1, anton_top(773.5, 73.9))}><b>50</b><span>ARTISTS</span></div>
+  <div class="a an stat" {a(324.75, anton_top(773.5, 73.9))}><b>60</b><span>MIXES</span></div>
+  <div class="a an stat" {a(444.25, anton_top(773.5, 73.9))}><b>70</b><span>RELEASES</span></div>
  </div>
  <div class="e R ch" {a(1440 - 538 - 1184.2, -135, 1184.2, extra="--cb:149.2;")}><img crossorigin="anonymous" src="anim/snail.webp" alt="Animated snail-hedgehog creature licking a dripping shell" width="1280" height="1280"><i class="dz" style="--m:url(anim/snail.webp)"></i></div>
 </section>

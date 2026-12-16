@@ -81,6 +81,11 @@ if(roll){
   const so=new IntersectionObserver(es=>{for(const en of es){if(en.isIntersecting){setStats(false,false);void document.body.offsetWidth;setStats(true,true)}else setStats(false,false)}},{threshold:.9});
   const row=document.querySelector('.stat');if(row)so.observe(row);
 }else setStats(true,false);
+// TITLE ANIMATION: split each section title into letters and let them rise in when it scrolls into view.
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const to=new IntersectionObserver(es=>{for(const en of es)en.target.classList.toggle('in',en.isIntersecting)},{threshold:.6});
+  document.querySelectorAll('h2.fs').forEach(h=>{const t=h.textContent;h.setAttribute('aria-label',t);h.innerHTML=[...t].map((c,i)=>`<i aria-hidden="true" style="--i:${i}">${c===' '?' ':esc(c)}</i>`).join('');h.classList.add('tt');to.observe(h)});
+}
 }
 </script>
 </body>
