@@ -321,7 +321,7 @@ section .a.plogos{{max-width:420px}}
 <section id="studio" class="dark" aria-labelledby="h-fun">
  <div class="fr">
   <h2 id="h-fun" class="a nw an fs lab" {a(73.7, anton_top(162.6, 73.17), fs=73.17)}>XTRA FUN</h2>
-  <p class="a body" {a(72, ar_top(220.9, 28.13, 37.5), 668)}>From the first digital EPs to sold-out vinyl, the Jambutek back catalogue maps a decade of Sri Lanka’s electronic underground. Each release brings together producers from the island and around the world, with a one-of-a-kind cover by artist.</p>
+  <p class="a body" {a(72, ar_top(220.9, 28.13, 37.5), 668)}>The Playroom is a little browser-based hangout for up to six players. Wander a neon arcade of playable games, from pinball to the slot machine, and hunt for label easter eggs and other odd little things hidden around the room.</p>
   <div class="a nw mc small lab" {a(72.5, mc_top(464.5, 22))}>BROWSER BASED EXPERIENCE</div>
   <div class="a thumb" {a(72, 485.5, 287.5)}><img src="img/play-slot.jpg" alt="The Playroom: the Jambutek slot machine in a dark arcade"><img src="img/play-arcade.jpg" alt="Dino Run and Insta Kill arcade cabinets" loading="lazy"><img src="img/play-decks.jpg" alt="DJ decks under a neon jambu sign" loading="lazy"></div>
   <div class="a thumb" {a(378, 485.5, 288)}><img src="img/play-booth.jpg" alt="The light booth with lasers over a lit dance floor"><img src="img/play-pinball.jpg" alt="Pinball and whack-a-mole machines in the fog" loading="lazy"><img src="img/play-floor.jpg" alt="The dance floor lit pink, teal and blue" loading="lazy"></div>
