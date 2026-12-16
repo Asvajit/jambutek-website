@@ -28,7 +28,7 @@ function lay(){
   $('#rtitle').textContent=(r.a?r.a+' - ':'')+(r.k==='mix'?r.cat:r.t);
   $('#rtitle').style.textTransform='uppercase';
   $('#rmeta').textContent=[r.y,r.k==='mix'?'MIX':r.cat].filter(Boolean).join(' / ');
-  const mx=r.k==='mix';$('#buy').hidden=mx;$('#mixbuy').hidden=!mx;if(mx){$('#mxsc').href=r.sc;$('#mxmc').href=r.mc;$('#mxsc').setAttribute('aria-label','SoundCloud: '+r.t);$('#mxmc').setAttribute('aria-label','Mixcloud: '+r.t)}
+  const mx=r.k==='mix';$('#buy').hidden=mx;$('#mixbuy').hidden=!mx;if(mx){$('#mxsc').href=r.sc;$('#mxmc').href=r.mc||'#';$('#mixbuy').classList.toggle('sconly',!r.mc);$('#mxsc').setAttribute('aria-label','SoundCloud: '+r.t);$('#mxmc').setAttribute('aria-label','Mixcloud: '+r.t)}
   $('#buy').querySelectorAll('a').forEach(x=>x.remove());
   STORES.forEach(([n,f],k)=>{const x=document.createElement('a');x.href=f(r);x.target='_blank';x.rel='noopener';x.setAttribute('aria-label',n+': '+r.t);x.style.left=SPOTS[k][0]+'%';x.style.width=SPOTS[k][1]+'%';$('#buy').appendChild(x)});
   const p=list.length>1?cur/(list.length-1):0;

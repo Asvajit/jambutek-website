@@ -50,16 +50,20 @@ rels += [dict(k='wax', cat='JMBWX002', t='JambuWax 002', a='Prodot, Mehlor, Mbiu
          dict(k='wax', cat='JMBWX001', t='JambuWax 001', a='AWSI, Prodot, Asvajit', y='2019', img='wax1a.webp', disc=1)]
 # Jambucasts and other label mixes from the label's SoundCloud (number, artist, track slug, date, artwork).
 _mx = []
+# Mixcloud: direct links for the shows read from the label's profile page; the rest open the profile.
+MC = {n: f'https://www.mixcloud.com/Jambutek/{sl}/' for n, sl in [('054', 'jambucast054-skiba'), ('053', 'jambucast053-abrantes'),
+      ('052', 'jambucast052-nigel-perera'), ('051', 'jambucast051-cue-matic'), ('050', 'jambucast050-abrantes'), ('049', 'jambucast049-diego-lagos'),
+      ('048', 'jambucast048-jamer'), ('047', 'jambucast047-jampikid'), ('046', 'jambucast046-amjad-buhary'), ('045', 'jambucast045-cue-matic')]}
 for n, who, slug, date, art in [l.rstrip('\n').split('|') for l in open('/home/claude/site2/tools_data/jambucasts.txt', encoding='utf-8')]:
-    _mx.append((date, 'jc' + n, 'Jambucast ' + n, who, slug, art, 'Jambucast' + n))
-_mx += [('2026-05-14', 'mx-sickleave', 'Sick Leave x Jambutek', 'Nigel Perera + Asvajit', 'nigel-perera-asvajit-sick', 'artworks-yUKjznpq01Onz9bs-LazZkw-t500x500.png', 'Sick Leave x Jambutek'),
-        ('2018-07-20', 'mx-berlin-pawas', 'Berlin Showcase', 'Pawas + Low Volume', 'berlin-showcase-pawas', 'artworks-000376954680-hjkwfm-t500x500.jpg', 'Jambutek Berlin Showcase'),
-        ('2018-07-18', 'mx-berlin-asvajit', 'Berlin Showcase', 'Asvajit + Nigel Perera', 'berlin-showcase-asvajit-nigel-perera', 'artworks-000375600711-7wfyj3-t500x500.jpg', 'Jambutek Berlin Showcase')]
+    _mx.append((date, 'jc' + n, 'Jambucast ' + n, who, slug, art, MC.get(n, 'https://www.mixcloud.com/Jambutek/')))
+_mx += [('2026-05-14', 'mx-sickleave', 'Sick Leave x Jambutek', 'Nigel Perera + Asvajit', 'nigel-perera-asvajit-sick', 'artworks-yUKjznpq01Onz9bs-LazZkw-t500x500.png', ''),
+        ('2018-07-20', 'mx-berlin-pawas', 'Berlin Showcase', 'Pawas + Low Volume', 'berlin-showcase-pawas', 'artworks-000376954680-hjkwfm-t500x500.jpg', ''),
+        ('2018-07-18', 'mx-berlin-asvajit', 'Berlin Showcase', 'Asvajit + Nigel Perera', 'berlin-showcase-asvajit-nigel-perera', 'artworks-000375600711-7wfyj3-t500x500.jpg', '')]
 from urllib.parse import quote as _q
 for date, cid, cat, who, slug, art, mcq in sorted(_mx, reverse=True):
     rels.append(dict(k='mix', cat=cat, t=cat, a=who, y=date[:4], img=f'covers/{cid}.jpg',
                      rimg='https://i1.sndcdn.com/' + art, sc='https://soundcloud.com/jambutek/' + slug,
-                     mc='https://www.mixcloud.com/search/?q=' + _q(mcq) + '&type=cloudcast'))
+                     mc=mcq))
     covers.append(dict(id=cid, url='https://i1.sndcdn.com/' + art))
 json.dump(covers, open('/home/claude/site2/covers.json', 'w'))
 
@@ -282,6 +286,7 @@ section .a.plogos{{max-width:420px}}
 .knob{{position:absolute;left:50%;width:calc(15.5 * var(--u));height:calc(15.5 * var(--u));margin:calc(-7.75 * var(--u)) 0 0 calc(-7.75 * var(--u));border-radius:50%;background:var(--lime)}}
 .strip a{{position:absolute;top:0;bottom:0}}
 #mixbuy[hidden],#buy[hidden]{{display:none!important}}
+#mixbuy.sconly{{clip-path:inset(0 38.7% 0 0)}}#mixbuy.sconly #mxmc{{display:none}}
 @media not ((min-width:900px) and (min-aspect-ratio:1/1)){{#releases #mixbuy.a.strip{{max-width:132px}}}}
 </style>
 <section id="releases" class="dark" aria-labelledby="h-rel">
