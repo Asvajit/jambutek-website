@@ -157,7 +157,7 @@ p{{margin:0}}
   .chips{{flex-wrap:wrap;gap:8px}}
   #rtitle{{white-space:normal}}
   .roster{{font-size:21px;line-height:24px;white-space:normal}} .roster b{{font-size:17px}} .roster span{{font-size:15px;margin-left:6px}}
-  section .a.credits{{height:auto;overflow:visible;-webkit-mask:none;mask:none}} .reel{{animation:none}} .reel>ul+ul{{display:none}}
+  section .a.credits{{height:auto;overflow:visible;-webkit-mask:none;mask:none;display:block}} section .a.credits .reel{{width:auto}} .reel{{animation:none}} .reel>ul+ul{{display:none}}
   section .a.thumb{{display:inline-block;position:relative;width:calc(50% - 10px);height:auto;aspect-ratio:287.5/226.5;margin:0 4px 16px 0;vertical-align:top}}
   .spin{{margin-top:8px}}
   #slots{{width:100%;aspect-ratio:1265/1537;height:auto;max-width:520px;margin:0 auto}}
@@ -321,9 +321,10 @@ section .a.plogos{{max-width:420px}}
 .roster{{list-style:none;margin:0;padding:0;font-family:'Merchant Copy','Courier New',monospace;font-size:calc(36 * var(--u));line-height:calc(38 * var(--u));white-space:nowrap}}
 .roster b{{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:.02em;font-size:calc(29 * var(--u));margin-right:0}}
 .roster span{{font-size:calc(24 * var(--u));margin-left:calc(9 * var(--u))}}
-/* SCROLLING CREDITS: the roster crawls upward on a loop and pauses on hover or focus */
+/* SCROLLING CREDITS: two columns, each holding a different half of the roster (so no name shows twice); the left crawls up, the right crawls down. Pauses on hover or focus. */
 .credits{{height:calc(640 * var(--u));overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}}
-.reel{{animation:crawl 80s linear infinite}}
+.credits{{display:flex}}.credits .up{{flex:none;width:calc(312 * var(--u))}}
+.reel{{animation:crawl 41s linear infinite}}.reel.down{{animation-duration:39.8s;animation-direction:reverse}}
 .credits:hover .reel,.credits:focus .reel{{animation-play-state:paused}}
 @keyframes crawl{{to{{transform:translateY(-50%)}}}}
 @media (prefers-reduced-motion:reduce){{.credits{{overflow-y:auto}}.reel>ul+ul{{display:none}}}}
@@ -332,7 +333,7 @@ section .a.plogos{{max-width:420px}}
  <div class="e L flip ch" {a(-326.8, -178.8, 1200.8, extra="--cb:122;")}><img crossorigin="anonymous" src="anim/bubble.webp" alt="Animated character in a striped scarf blowing a pink bubblegum bubble" width="1024" height="1024"><i class="dz" style="--m:url(anim/bubble.webp)"></i></div>
  <div class="fr">
   <h2 id="h-art" class="a nw an fs" {a(818.2, anton_top(161.7, 73), fs=73)}>ARTIST ROSTER</h2>
-  <div class="a credits" {a(818, 204, 560)} tabindex="0" aria-label="Artist roster, scrolling. Hover or focus to pause."><div class="reel"><ul class="roster">{rows(roster)}</ul><ul class="roster" aria-hidden="true">{rows(roster)}</ul></div></div>
+  <div class="a credits" {a(818, 204, 586)} tabindex="0" aria-label="Artist roster, scrolling in two columns. Hover or focus to pause."><div class="reel up"><ul class="roster">{rows(col1)}</ul><ul class="roster" aria-hidden="true">{rows(col1)}</ul></div><div class="reel down"><ul class="roster">{rows(col2)}</ul><ul class="roster" aria-hidden="true">{rows(col2)}</ul></div></div>
  </div>
 </section>
 
