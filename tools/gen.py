@@ -175,8 +175,8 @@ p{{margin:0}}
 }}
 @media (min-width:900px) and (min-aspect-ratio:1/1){{ img{{max-width:none}} }}
 </style>
-<!-- CUSTOM CURSOR: pink pixel arrow. Delete this style block to go back to the normal cursor. Links and buttons keep the hand. -->
-<style>html,button{{cursor:url(img/cursor.png) 3 3,auto;cursor:-webkit-image-set(url(img/cursor.png) 1x,url(img/cursor@2x.png) 2x) 3 3,auto;cursor:image-set(url(img/cursor.png) 1x,url(img/cursor@2x.png) 2x) 3 3,auto}}</style>
+<!-- CUSTOM CURSOR: pink pixel arrow, and a matching pink hand on clickable things. Delete this style block to go back to the normal cursors. -->
+<style>html,button{{cursor:url(img/cursor.png) 3 3,auto;cursor:-webkit-image-set(url(img/cursor.png) 1x,url(img/cursor@2x.png) 2x) 3 3,auto;cursor:image-set(url(img/cursor.png) 1x,url(img/cursor@2x.png) 2x) 3 3,auto}}a[href],button,.trk{{cursor:url(img/hand.png) 11 1,pointer!important;cursor:-webkit-image-set(url(img/hand.png) 1x,url(img/hand@2x.png) 2x) 11 1,pointer!important;cursor:image-set(url(img/hand.png) 1x,url(img/hand@2x.png) 2x) 11 1,pointer!important}}</style>
 </head>
 <body>
 <!-- DITHER TEXTURE: start. Only on the five characters: each .dz layer is masked by its character's own animation. To remove, delete this block and the <i class="dz"> tags (or open the site with ?nodither to compare). Strength = opacity. -->
