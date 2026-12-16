@@ -72,6 +72,7 @@ html = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jambutek Recordings</title>
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Website for Jambutek Recordings, Sri Lanka's longest running electronic music label. Full-screen lime and charcoal sections with animated hand-drawn characters, a vertical cover-flow back catalogue, the artist roster, partners and a playable slot machine. A bold illustrated record label site.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
