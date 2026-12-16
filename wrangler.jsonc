@@ -3,5 +3,9 @@
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./public", "not_found_handling": "404-page" },
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "jambutek.com", "custom_domain": true },
+    { "pattern": "www.jambutek.com", "custom_domain": true }
+  ]
 }
